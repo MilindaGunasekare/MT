@@ -1,0 +1,68 @@
+{
+  "lang": "si",
+  "dir": "ltr",
+  "notice": "Sinhala language support is architecturally enabled. Official Sinhala translations of legal, policy, and marketing copy should be reviewed and approved by the company owner before full launch.",
+  "brand": {
+    "name": "Milvora Travels & Tours",
+    "tagline": "Travel Beyond Boundaries",
+    "logoPlaceholderLabel": "නිල ලාංඡන ස්ථාන දරන්නා (Placeholder)"
+  },
+  "nav": {
+    "home": "මුල් පිටුව",
+    "about": "අප ගැන",
+    "founder": "නිර්මාතෘ",
+    "team": "අපගේ කණ්ඩායම",
+    "vision": "දැක්ම සහ මෙහෙවර",
+    "services": "සේවාවන්",
+    "packages": "සංචාරක පැකේජ",
+    "destinations": "ගමනාන්ත",
+    "gallery": "ඡායාරූප ගැලරිය",
+    "videos": "සංචාරක වීඩියෝ",
+    "reviews": "පාරිභෝගික අදහස්",
+    "blog": "සංචාරක ලිපි",
+    "faq": "නිතර අසන පැණ",
+    "contact": "අමතන්න",
+    "enquire": "විමසීම් කරන්න"
+  },
+  "hero": {
+    "eyebrow": "ජාත්‍යන්තර සංචාරක සේවා ආයතනය",
+    "headline": "විශ්වාසනීය සේවාවක් සමඟ සීමාවන්ගෙන් ඔබ්බට සංචාරය කරන්න.",
+    "explorePackages": "සංචාරක පැකේජ බලන්න",
+    "whatsappCta": "WhatsApp විමසීම",
+    "planJourney": "ඔන්ලයින් විමසීම"
+  },
+  "common": {
+    "learnMore": "තවත් විස්තර",
+    "enquireNow": "දැන් විමසන්න",
+    "viewPackages": "පැකේජ බලන්න",
+    "viewDetails": "විස්තර බලන්න",
+    "priceOnRequest": "මිල ගණන් ඉල්ලීම මත",
+    "whatsappInquiry": "WhatsApp විමසීම",
+    "backToAll": "සියල්ල වෙත ආපසු",
+    "support247": "පැය 24 පුරා ඔන්ලයින් පාරිභෝගික සහාය",
+    "allCategories": "සියලුම කාණ්ඩ",
+    "allDestinations": "සියලුම ගමනාන්ත",
+    "filter": "පෙරහන් කරන්න",
+    "reset": "යළි පිහිටුවන්න",
+    "readMore": "ලිපිය කියවන්න"
+  },
+  "inquiry": {
+    "title": "ඔන්ලයින් සංචාරක විමසීම",
+    "subtitle": "ඔබගේ සංචාරක අවශ්‍යතා අපට එවන්න. අපගේ කණ්ඩායම ඔබව පෞද්ගලිකව සම්බන්ධ කරගෙන මිල ගණන් ලබා දෙනු ඇත.",
+    "submit": "විමසීම යොමු කරන්න",
+    "successTitle": "ස්තූතියි — ඔබගේ විමසීම ලැබී ඇත",
+    "manualNotice": "මෙය විමසීමක් පමණි. අපගේ කණ්ඩායම WhatsApp, දුරකථන හෝ විද්‍යුත් තැපෑල හරහා ඔබව සම්බන්ධ කරගෙන මිල ගණන් ලබා දීමෙන් පසු ඔබේ එකඟතාවය මත වෙන්කිරීම තහවුරු කරනු ඇත."
+  },
+  "reviews": {
+    "emptyTitle": "පාරිභෝගික අදහස්",
+    "emptyMessage": "පාරිභෝගික අදහස් ඉක්මනින් යාවත්කාලීන කෙරේ."
+  },
+  "footer": {
+    "quickLinks": "ආයතනය",
+    "services": "අපගේ සේවාවන්",
+    "destinations": "ගමනාන්ත",
+    "policies": "ප්‍රතිපත්ති",
+    "contactUs": "සම්බන්ධතා තොරතුරු",
+    "copyright": "Milvora Travels & Tours. සියලුම හිමිකම් ඇවිරිණි."
+  }
+}

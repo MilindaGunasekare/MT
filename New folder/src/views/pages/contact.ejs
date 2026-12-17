@@ -1,0 +1,131 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Contact Us</span></div>
+    <div class="eyebrow">24/7 Online Customer Support</div>
+    <h1>Contact Milvora Travels &amp; Tours</h1>
+    <p class="lead" style="max-width:740px;">Reach us anytime via WhatsApp, telephone, or email, or visit our office in Keppetipola, Badulla, Sri Lanka.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2" style="gap:2.5rem; align-items:start;">
+    <div>
+      <div class="form-card" style="margin-bottom:1.75rem;">
+        <h2 style="font-size:1.55rem; margin-bottom:1.15rem;">Official Contact Details</h2>
+        <div style="display:grid; gap:0.95rem; font-size:0.95rem;">
+          <div>
+            <strong style="color:var(--gold);">Business Telephone:</strong><br>
+            <a href="tel:<%= settings.telephone_primary.replace(/\s+/g, '') %>"><%= settings.telephone_primary %></a>
+          </div>
+          <div>
+            <strong style="color:var(--gold);">Other Contact Number:</strong><br>
+            <a href="tel:<%= settings.telephone_secondary.replace(/\s+/g, '') %>"><%= settings.telephone_secondary %></a>
+          </div>
+          <div>
+            <strong style="color:var(--gold);">Official WhatsApp:</strong><br>
+            <a href="<%= buildWhatsAppLink(settings.whatsapp_url, 'Hello Milvora Travels & Tours, I would like to speak with a travel specialist.') %>" target="_blank" rel="noopener noreferrer">
+              <%= settings.whatsapp_number %> (Click to Chat on WhatsApp)
+            </a>
+          </div>
+          <div>
+            <strong style="color:var(--gold);">Official Email:</strong><br>
+            <a href="mailto:<%= settings.email_primary %>"><%= settings.email_primary %></a>
+          </div>
+          <div>
+            <strong style="color:var(--gold);">Office Address:</strong><br>
+            <span><%= settings.office_address %></span>
+          </div>
+          <div>
+            <strong style="color:var(--gold);">Business Hours:</strong><br>
+            <span><%= settings.business_hours %></span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem; padding-top:0.5rem;">
+            <a href="<%= settings.google_maps_url %>" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">Open Location in Google Maps</a>
+            <% if (settings.facebook_url) { %>
+              <a href="<%= settings.facebook_url %>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Facebook Page</a>
+            <% } %>
+            <% if (settings.instagram_url) { %>
+              <a href="<%= settings.instagram_url %>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Instagram</a>
+            <% } else { %>
+              <span class="btn btn-outline btn-sm" style="opacity:0.55; cursor:default;">Instagram: Coming Soon</span>
+            <% } %>
+            <% if (settings.tiktok_url) { %>
+              <a href="<%= settings.tiktok_url %>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">TikTok</a>
+            <% } else { %>
+              <span class="btn btn-outline btn-sm" style="opacity:0.55; cursor:default;">TikTok: Coming Soon</span>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <iframe
+          title="Milvora Travels & Tours Office Location Map — Keppetipola, Badulla, Sri Lanka"
+          src="https://maps.google.com/maps?q=244%20Nuwara%20Eliya%20Road,%20Keppetipola,%20Badulla,%20Sri%20Lanka&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          width="100%"
+          height="290"
+          style="border:0;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="eyebrow">Send a Message</div>
+      <h2 style="font-size:1.6rem;">Quick Contact Inquiry</h2>
+      <p style="font-size:0.9rem;">Send us a question or travel request. For full multi-traveller package planning, use our <a href="/inquire">detailed Online Inquiry form</a>.</p>
+
+      <% if (contactSuccess) { %>
+        <div class="alert alert-success">
+          <strong>Thank you!</strong> Your message has been received<% if (contactRef) { %> (Reference: <strong><%= contactRef %></strong>)<% } %>. Our team will respond via email, phone, or WhatsApp shortly.
+        </div>
+      <% } %>
+      <% if (formError) { %>
+        <div class="alert alert-error"><%= formError %></div>
+      <% } %>
+
+      <form method="POST" action="/contact" class="form-grid" style="grid-template-columns:1fr;">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div style="display:none;" aria-hidden="true">
+          <label for="website_url">Leave blank</label>
+          <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="full_name">Full Name <span class="req-star">*</span></label>
+          <input type="text" id="full_name" name="full_name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address <span class="req-star">*</span></label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone_whatsapp">Contact / WhatsApp Number <span class="req-star">*</span></label>
+          <input type="tel" id="phone_whatsapp" name="phone_whatsapp" required placeholder="+94 ...">
+        </div>
+        <div class="form-group">
+          <label for="service_interest">Topic / Service</label>
+          <select id="service_interest" name="service_interest">
+            <option value="">General Travel Inquiry</option>
+            <% services.forEach(function(s) { %>
+              <option value="<%= s.title %>"><%= s.title %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="additional_requirements">Your Message / Travel Requirements <span class="req-star">*</span></label>
+          <textarea id="additional_requirements" name="additional_requirements" rows="5" required placeholder="Tell us how we can assist you..."></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

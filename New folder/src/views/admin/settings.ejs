@@ -1,0 +1,71 @@
+<%- include('partials/layout-top') %>
+
+<div class="grid grid-2" style="gap:1.5rem; align-items:start;">
+  <form method="POST" action="/admin/settings/save?_csrf=<%= encodeURIComponent(csrfToken) %>" enctype="multipart/form-data" class="form-card">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <h2 style="font-size:1.35rem;">Brand, Contact, Payment &amp; Analytics Settings</h2>
+
+    <div class="form-grid" style="grid-template-columns:1fr;">
+      <div class="form-group"><label>Company Name</label><input type="text" name="company_name" value="<%= settings.company_name %>"></div>
+      <div class="form-group"><label>Tagline</label><input type="text" name="tagline" value="<%= settings.tagline %>"></div>
+
+      <div class="form-group">
+        <label>Upload Official Company Logo (Replaces Placeholder)</label>
+        <input type="file" name="logo_file" accept="image/jpeg,image/png,image/webp,image/svg+xml">
+        <label style="font-weight:400; margin-top:0.3rem;"><input type="checkbox" name="reset_logo_placeholder" value="1"> Revert to Official Logo Placeholder</label>
+      </div>
+
+      <div class="form-group">
+        <label>Upload Genuine Founder Photograph (Milinda Gunasekare)</label>
+        <input type="file" name="founder_photo_file" accept="image/jpeg,image/png,image/webp">
+        <label style="font-weight:400; margin-top:0.3rem;"><input type="checkbox" name="reset_founder_placeholder" value="1"> Revert to Founder Portrait Placeholder</label>
+      </div>
+
+      <div class="form-group"><label>Replace Homepage Hero Visual</label><input type="file" name="hero_image_file" accept="image/jpeg,image/png,image/webp"></div>
+
+      <div class="form-group"><label>Business Telephone</label><input type="text" name="telephone_primary" value="<%= settings.telephone_primary %>"></div>
+      <div class="form-group"><label>Other Contact Number</label><input type="text" name="telephone_secondary" value="<%= settings.telephone_secondary %>"></div>
+      <div class="form-group"><label>Official WhatsApp Number</label><input type="text" name="whatsapp_number" value="<%= settings.whatsapp_number %>"></div>
+      <div class="form-group"><label>WhatsApp URL</label><input type="url" name="whatsapp_url" value="<%= settings.whatsapp_url %>"></div>
+      <div class="form-group"><label>Official Email</label><input type="email" name="email_primary" value="<%= settings.email_primary %>"></div>
+      <div class="form-group"><label>Office Address</label><input type="text" name="office_address" value="<%= settings.office_address %>"></div>
+      <div class="form-group"><label>Google Maps Link</label><input type="url" name="google_maps_url" value="<%= settings.google_maps_url %>"></div>
+      <div class="form-group"><label>Business Hours</label><input type="text" name="business_hours" value="<%= settings.business_hours %>"></div>
+
+      <div class="form-group"><label>Facebook URL</label><input type="url" name="facebook_url" value="<%= settings.facebook_url %>"></div>
+      <div class="form-group"><label>Instagram URL (leave blank until active)</label><input type="url" name="instagram_url" value="<%= settings.instagram_url %>" placeholder="https://instagram.com/..."></div>
+      <div class="form-group"><label>TikTok URL (leave blank until active)</label><input type="url" name="tiktok_url" value="<%= settings.tiktok_url %>" placeholder="https://tiktok.com/@..."></div>
+
+      <div class="form-group"><label>Supported Currencies</label><input type="text" name="supported_currencies" value="<%= settings.supported_currencies %>"></div>
+      <div class="form-group"><label>Manual Bank Transfer Instructions</label><textarea name="payment_instructions" rows="3"><%= settings.payment_instructions %></textarea></div>
+
+      <div class="form-group">
+        <label>Google Analytics 4 Measurement ID (e.g. G-XXXXXXXXXX — leave blank until issued)</label>
+        <input type="text" name="ga_measurement_id" value="<%= settings.ga_measurement_id %>" placeholder="G-XXXXXXXXXX">
+      </div>
+
+      <div class="form-group"><label>Admin Notification Email</label><input type="email" name="admin_notification_email" value="<%= settings.admin_notification_email %>"></div>
+      <div class="form-group">
+        <label>SMTP Host (Password set securely via .env SMTP_PASS)</label>
+        <input type="text" name="smtp_host" value="<%= settings.smtp_host %>" placeholder="smtp.gmail.com">
+        <small style="color:var(--text-muted);">Current SMTP Status: <strong><%= mailCfg.configured ? 'Configured & Ready' : 'Not Configured Yet (inquiries still saved in database)' %></strong></small>
+      </div>
+
+      <button type="submit" class="btn btn-gold">Save All Website Settings</button>
+    </div>
+  </form>
+
+  <form method="POST" action="/admin/settings/change-password" class="form-card">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <h2 style="font-size:1.35rem;">Change Administrator Password</h2>
+    <p style="font-size:0.88rem;">Passwords require at least 12 characters with uppercase, lowercase, numbers, and special characters.</p>
+    <div class="form-grid" style="grid-template-columns:1fr;">
+      <div class="form-group"><label>Current Password</label><input type="password" name="current_password" required></div>
+      <div class="form-group"><label>New Strong Password</label><input type="password" name="new_password" required minlength="12"></div>
+      <div class="form-group"><label>Confirm New Password</label><input type="password" name="confirm_password" required minlength="12"></div>
+      <button type="submit" class="btn btn-gold">Update Password</button>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/layout-bottom') %>

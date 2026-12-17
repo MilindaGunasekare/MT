@@ -1,0 +1,54 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Our Team</span></div>
+    <div class="eyebrow">Dedicated Hospitality</div>
+    <h1>Our Team &amp; Key Roles</h1>
+    <p class="lead" style="max-width:740px;">Meet the leadership of Milvora Travels &amp; Tours alongside our organizational travel specialist positions. Unassigned role placeholders will be updated as team profiles are published.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      <% teamMembers.forEach(function(member) { %>
+        <article class="card">
+          <div class="card-media" style="aspect-ratio: 4 / 3;">
+            <% if (member.photo_url) { %>
+              <img src="<%= member.photo_url %>" alt="<%= member.name %> — <%= member.designation %>" loading="lazy">
+            <% } else { %>
+              <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(180deg, #10233B, #071426); padding:1.5rem; text-align:center;">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#D6B54A" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                <span style="font-size:0.78rem; color:var(--text-muted); margin-top:0.65rem;">Profile Photograph Placeholder</span>
+              </div>
+            <% } %>
+            <span class="card-badge"><%= member.is_placeholder ? 'Editable Position Placeholder' : 'Leadership' %></span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><%= member.designation %></div>
+            <h3 class="card-title"><%= member.name %></h3>
+            <p style="font-size:0.9rem;"><%= member.bio %></p>
+            <% if (member.contact_number || member.email) { %>
+              <div class="card-footer" style="flex-direction:column; align-items:flex-start; gap:0.35rem; font-size:0.86rem;">
+                <% if (member.contact_number) { %>
+                  <div><strong>Phone:</strong> <a href="tel:<%= member.contact_number.replace(/\s+/g, '') %>"><%= member.contact_number %></a></div>
+                <% } %>
+                <% if (member.email) { %>
+                  <div><strong>Email:</strong> <a href="mailto:<%= member.email %>"><%= member.email %></a></div>
+                <% } %>
+              </div>
+            <% } %>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+
+    <div class="alert alert-notice" style="margin-top:2.5rem;">
+      <strong>Interested in joining our team?</strong> Visit our <a href="/careers">Careers / Join Our Team</a> page to express your interest.
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

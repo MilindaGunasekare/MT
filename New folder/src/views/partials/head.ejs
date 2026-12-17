@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="<%= lang === 'si' ? 'si' : 'en' %>" data-ga-id="<%= settings.ga_measurement_id || '' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle || settings.meta_title_suffix %></title>
+  <meta name="description" content="<%= metaDescription || settings.meta_description_default %>">
+  <link rel="canonical" href="<%= siteUrl %><%= canonicalPath || '/' %>">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="<%= pageTitle || settings.company_name %>">
+  <meta property="og:description" content="<%= metaDescription || settings.meta_description_default %>">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="<%= siteUrl %><%= canonicalPath || '/' %>">
+  <meta property="og:site_name" content="<%= settings.company_name %>">
+  <meta property="og:image" content="<%= siteUrl %><%= settings.hero_image_url || '/images/hero-luxury.jpg' %>">
+
+  <!-- Fonts: Luxury Serif + Modern Corporate Sans + Sinhala Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/milvora.css">
+
+  <!-- Structured Data (TravelAgency) -->
+  <script type="application/ld+json">
+  <%- JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    "name": settings.company_name,
+    "slogan": settings.tagline,
+    "url": siteUrl,
+    "telephone": settings.telephone_primary,
+    "email": settings.email_primary,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "244, Nuwara Eliya Road, Keppetipola",
+      "addressLocality": "Badulla",
+      "addressCountry": "LK"
+    },
+    "openingHours": "Mo-Su 00:00-23:59",
+    "sameAs": settings.facebook_url ? [settings.facebook_url] : []
+  }) %>
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>

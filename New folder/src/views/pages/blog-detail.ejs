@@ -1,0 +1,54 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog">Blog &amp; Guides</a> <span>/</span> <span>Article</span></div>
+    <div class="eyebrow"><%= post.category %></div>
+    <h1><%= post.title %></h1>
+    <p style="color:var(--text-muted); margin:0;">Published: <%= String(post.published_at || '').slice(0, 10) %> &bull; By Milvora Travels &amp; Tours</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:880px;">
+    <% if (post.featured_image) { %>
+      <div class="card" style="margin-bottom:2rem;">
+        <div class="card-media">
+          <img src="<%= post.featured_image %>" alt="<%= post.title %>">
+        </div>
+      </div>
+    <% } %>
+
+    <article class="form-card" style="line-height:1.85;">
+      <p class="lead" style="color:var(--gold-light); margin-bottom:1.5rem;"><%= post.excerpt %></p>
+      <div style="white-space:pre-line; color:var(--text-secondary);"><%= post.content %></div>
+
+      <div style="margin-top:2.25rem; padding-top:1.25rem; border-top:1px solid var(--border-soft); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+        <div style="display:flex; gap:0.65rem; align-items:center;">
+          <span style="font-size:0.86rem; color:var(--text-muted);">Share:</span>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=<%= encodeURIComponent(siteUrl + '/blog/' + post.slug) %>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Facebook</a>
+          <a href="<%= buildWhatsAppLink(settings.whatsapp_url, 'I was reading "' + post.title + '" on Milvora Travels & Tours and would like to enquire.') %>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Ask on WhatsApp</a>
+        </div>
+        <a href="/inquire" class="btn btn-gold btn-sm">Plan a Trip</a>
+      </div>
+    </article>
+
+    <% if (relatedPosts.length > 0) { %>
+      <h2 style="margin-top:3rem; margin-bottom:1.25rem;">Related Guides</h2>
+      <div class="grid grid-3">
+        <% relatedPosts.forEach(function(rp) { %>
+          <article class="card">
+            <div class="card-body">
+              <div class="card-meta"><%= rp.category %></div>
+              <h3 class="card-title" style="font-size:1.05rem;"><a href="/blog/<%= rp.slug %>" style="color:inherit;"><%= rp.title %></a></h3>
+              <a href="/blog/<%= rp.slug %>" class="btn btn-outline btn-sm" style="margin-top:auto;">Read</a>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

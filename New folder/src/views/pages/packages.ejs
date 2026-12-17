@@ -1,0 +1,88 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Tour Packages</span></div>
+    <div class="eyebrow">Curated Experiences</div>
+    <h1>Tour Packages</h1>
+    <p class="lead" style="max-width:740px;">Explore outbound holidays across seven travel categories. Confirmed prices are displayed in LKR or USD when verified; bespoke journeys display Price on Request.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Filter Form -->
+    <form method="GET" action="/packages" class="form-card" style="padding:1.35rem; margin-bottom:2rem;">
+      <div class="form-grid filter-form-grid">
+        <div class="form-group">
+          <label for="q">Search Packages</label>
+          <input type="text" id="q" name="q" value="<%= searchQuery %>" placeholder="Keyword or destination...">
+        </div>
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value=""><%= t.common.allCategories %></option>
+            <% PACKAGE_CATEGORIES.forEach(function(cat) { %>
+              <option value="<%= cat %>" <%= selectedCategory === cat ? 'selected' : '' %>><%= cat %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <select id="destination" name="destination">
+            <option value=""><%= t.common.allDestinations %></option>
+            <% destinations.forEach(function(d) { %>
+              <option value="<%= d.slug %>" <%= selectedDest === d.slug ? 'selected' : '' %>><%= d.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="submit" class="btn btn-gold"><%= t.common.filter %></button>
+          <a href="/packages" class="btn btn-outline"><%= t.common.reset %></a>
+        </div>
+      </div>
+    </form>
+
+    <!-- Category Pills -->
+    <div class="filter-bar">
+      <a href="/packages" class="filter-pill <%= !selectedCategory ? 'active' : '' %>">All Categories</a>
+      <% PACKAGE_CATEGORIES.forEach(function(cat) { %>
+        <a href="/packages?category=<%= encodeURIComponent(cat) %>" class="filter-pill <%= selectedCategory === cat ? 'active' : '' %>"><%= cat %></a>
+      <% }); %>
+    </div>
+
+    <% if (packages.length === 0) { %>
+      <div class="form-card" style="text-align:center;">
+        <h3>No Published Packages Matched Your Filter</h3>
+        <p>Every journey can still be custom-designed around your dates and budget.</p>
+        <a href="/inquire" class="btn btn-gold">Request a Customized Package</a>
+      </div>
+    <% } else { %>
+      <div class="grid grid-3">
+        <% packages.forEach(function(pkg) { %>
+          <article class="card">
+            <div class="card-media">
+              <img src="<%= pkg.main_image || '/images/dest-thailand.jpg' %>" alt="<%= pkg.title %>" loading="lazy">
+              <span class="card-badge"><%= pkg.category %></span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><%= pkg.destination_name || 'International' %> &bull; <%= pkg.duration || 'Flexible' %></div>
+              <h2 class="card-title"><a href="/packages/<%= pkg.slug %>" style="color:inherit;"><%= pkg.title %></a></h2>
+              <p style="font-size:0.9rem;"><%= pkg.short_description %></p>
+              <div class="card-footer">
+                <span class="price-tag"><%= formatPackagePrice(pkg) %></span>
+                <div style="display:flex; gap:0.45rem;">
+                  <a href="/packages/<%= pkg.slug %>" class="btn btn-outline btn-sm">Details</a>
+                  <a href="/inquire?packageId=<%= pkg.id %>&destination=<%= encodeURIComponent(pkg.destination_name || '') %>" class="btn btn-gold btn-sm">Enquire</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

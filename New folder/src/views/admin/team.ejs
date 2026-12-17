@@ -1,0 +1,48 @@
+<%- include('partials/layout-top') %>
+
+<div class="grid grid-2" style="gap:1.25rem; margin-bottom:2rem;">
+  <% members.forEach(function(m) { %>
+    <form method="POST" action="/admin/team/save?_csrf=<%= encodeURIComponent(csrfToken) %>" enctype="multipart/form-data" class="form-card" style="padding:1.35rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="id" value="<%= m.id %>">
+      <input type="hidden" name="existing_photo_url" value="<%= m.photo_url %>">
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+        <strong><%= m.designation %></strong>
+        <span class="badge <%= m.is_placeholder ? '' : 'badge-green' %>"><%= m.is_placeholder ? 'Placeholder' : 'Confirmed Profile' %></span>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group"><label>Staff Name</label><input type="text" name="name" value="<%= m.name %>" required></div>
+        <div class="form-group"><label>Designation</label><input type="text" name="designation" value="<%= m.designation %>" required></div>
+        <div class="form-group"><label>Authorized Contact</label><input type="text" name="contact_number" value="<%= m.contact_number %>"></div>
+        <div class="form-group"><label>Email (Optional)</label><input type="email" name="email" value="<%= m.email %>"></div>
+        <div class="form-group full"><label>Biography</label><textarea name="bio" rows="2"><%= m.bio %></textarea></div>
+        <div class="form-group"><label>Upload Photo</label><input type="file" name="photo_file" accept="image/jpeg,image/png,image/webp"></div>
+        <div class="form-group"><label>Sort Order</label><input type="number" name="sort_order" value="<%= m.sort_order %>"></div>
+        <div class="form-group"><label><input type="checkbox" name="is_placeholder" value="1" <%= m.is_placeholder ? 'checked' : '' %>> Mark as Placeholder</label></div>
+        <div class="form-group"><label><input type="checkbox" name="is_published" value="1" <%= m.is_published ? 'checked' : '' %>> Visible on Team Page</label></div>
+        <div class="form-group full" style="display:flex; flex-direction:row; justify-content:space-between;">
+          <button type="submit" class="btn btn-gold btn-sm">Save Profile</button>
+        </div>
+      </div>
+    </form>
+  <% }); %>
+</div>
+
+<div class="form-card">
+  <h2>Add New Staff Profile</h2>
+  <form method="POST" action="/admin/team/save?_csrf=<%= encodeURIComponent(csrfToken) %>" enctype="multipart/form-data" class="form-grid">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="form-group"><label>Full Name</label><input type="text" name="name" required></div>
+    <div class="form-group"><label>Designation</label><input type="text" name="designation" required></div>
+    <div class="form-group"><label>Authorized Contact</label><input type="text" name="contact_number"></div>
+    <div class="form-group"><label>Email</label><input type="email" name="email"></div>
+    <div class="form-group full"><label>Biography</label><textarea name="bio" rows="2"></textarea></div>
+    <div class="form-group"><label>Photograph</label><input type="file" name="photo_file" accept="image/jpeg,image/png,image/webp"></div>
+    <div class="form-group" style="justify-content:center;"><label><input type="checkbox" name="is_published" value="1" checked> Publish on Team Page</label></div>
+    <div class="form-group full"><button type="submit" class="btn btn-gold">Add Team Member</button></div>
+  </form>
+</div>
+
+<%- include('partials/layout-bottom') %>

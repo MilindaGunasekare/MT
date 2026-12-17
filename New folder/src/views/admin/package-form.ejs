@@ -1,0 +1,146 @@
+<%- include('partials/layout-top') %>
+
+<%
+  const isEdit = Boolean(pkg && pkg.id);
+  const itineraryArr = isEdit ? safeJsonParse(pkg.itinerary_json, []) : [];
+  const itineraryText = Array.isArray(itineraryArr)
+    ? itineraryArr.map(i => `${i.day} | ${i.title} | ${i.detail}`).join('\n')
+    : (pkg && pkg.itinerary_text ? pkg.itinerary_text : '');
+  const inclusionsText = isEdit ? safeJsonParse(pkg.inclusions_json, []).join('\n') : (pkg && pkg.inclusions_text ? pkg.inclusions_text : '');
+  const exclusionsText = isEdit ? safeJsonParse(pkg.exclusions_json, []).join('\n') : (pkg && pkg.exclusions_text ? pkg.exclusions_text : '');
+%>
+
+<div style="margin-bottom:1.25rem;">
+  <a href="/admin/packages" class="btn btn-outline btn-sm">&larr; Back to Packages</a>
+</div>
+
+<% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+<form method="POST" action="/admin/packages/save?_csrf=<%= encodeURIComponent(csrfToken) %>" enctype="multipart/form-data" class="form-card">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input type="hidden" name="id" value="<%= isEdit ? pkg.id : '' %>">
+  <input type="hidden" name="existing_main_image" value="<%= pkg ? pkg.main_image || '' : '' %>">
+  <input type="hidden" name="existing_gallery_json" value="<%= pkg ? pkg.gallery_json || '[]' : '[]' %>">
+
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="title">Package Title <span class="req-star">*</span></label>
+      <input type="text" id="title" name="title" required value="<%= pkg ? pkg.title || '' : '' %>">
+    </div>
+
+    <div class="form-group">
+      <label for="slug">URL Slug (auto-generated if blank)</label>
+      <input type="text" id="slug" name="slug" value="<%= pkg ? pkg.slug || '' : '' %>">
+    </div>
+
+    <div class="form-group">
+      <label for="destination_id">Destination</label>
+      <select id="destination_id" name="destination_id">
+        <option value="">General / Multi-Destination</option>
+        <% destinations.forEach(function(d) { %>
+          <option value="<%= d.id %>" <%= (pkg && Number(pkg.destination_id) === d.id) ? 'selected' : '' %>><%= d.name %></option>
+        <% }); %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Package Category <span class="req-star">*</span></label>
+      <select id="category" name="category">
+        <% PACKAGE_CATEGORIES.forEach(function(cat) { %>
+          <option value="<%= cat %>" <%= (pkg && pkg.category === cat) ? 'selected' : '' %>><%= cat %></option>
+        <% }); %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="duration">Duration</label>
+      <input type="text" id="duration" name="duration" value="<%= pkg ? pkg.duration || '' : '' %>" placeholder="e.g. 5 Days / 4 Nights">
+    </div>
+
+    <div class="form-group">
+      <label for="available_dates">Available Travel Dates (if provided)</label>
+      <input type="text" id="available_dates" name="available_dates" value="<%= pkg ? pkg.available_dates || '' : '' %>" placeholder="e.g. Custom dates year-round">
+    </div>
+
+    <!-- PRICING MANAGEMENT SECTION -->
+    <div class="form-group">
+      <label for="price_on_request">Pricing Mode</label>
+      <select id="price_on_request" name="price_on_request">
+        <option value="1" <%= (!pkg || pkg.price_on_request) ? 'selected' : '' %>>Price on Request (Default when unconfirmed)</option>
+        <option value="0" <%= (pkg && !pkg.price_on_request) ? 'selected' : '' %>>Fixed Confirmed Price</option>
+      </select>
+    </div>
+
+    <div class="form-group currency-price-grid">
+      <div>
+        <label for="currency">Currency</label>
+        <select id="currency" name="currency">
+          <option value="USD" <%= (!pkg || pkg.currency === 'USD') ? 'selected' : '' %>>USD</option>
+          <option value="LKR" <%= (pkg && pkg.currency === 'LKR') ? 'selected' : '' %>>LKR</option>
+        </select>
+      </div>
+      <div>
+        <label for="price_amount">Confirmed Price Amount</label>
+        <input type="number" step="0.01" min="0" id="price_amount" name="price_amount" value="<%= (pkg && pkg.price_amount) ? pkg.price_amount : '' %>" placeholder="Leave blank for Price on Request">
+      </div>
+    </div>
+
+    <div class="form-group full">
+      <label for="short_description">Short Description <span class="req-star">*</span></label>
+      <textarea id="short_description" name="short_description" rows="2" required><%= pkg ? pkg.short_description || '' : '' %></textarea>
+    </div>
+
+    <div class="form-group full">
+      <label for="full_description">Full Package Description</label>
+      <textarea id="full_description" name="full_description" rows="5"><%= pkg ? pkg.full_description || '' : '' %></textarea>
+    </div>
+
+    <div class="form-group full">
+      <label for="itinerary_text">Day-by-Day Itinerary (One line per day: <code>Day 1 | Title | Detail</code>)</label>
+      <textarea id="itinerary_text" name="itinerary_text" rows="5" placeholder="Day 1 | Arrival | Airport meet and hotel check-in"><%= itineraryText %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="inclusions_text">Inclusions (One per line)</label>
+      <textarea id="inclusions_text" name="inclusions_text" rows="4"><%= inclusionsText %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="exclusions_text">Exclusions (One per line)</label>
+      <textarea id="exclusions_text" name="exclusions_text" rows="4"><%= exclusionsText %></textarea>
+    </div>
+
+    <div class="form-group full">
+      <label for="important_notes">Important Notes</label>
+      <textarea id="important_notes" name="important_notes" rows="2"><%= pkg ? pkg.important_notes || '' : '' %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="main_image_file">Upload Main Image (JPG/PNG/WebP)</label>
+      <input type="file" id="main_image_file" name="main_image_file" accept="image/jpeg,image/png,image/webp">
+      <% if (pkg && pkg.main_image) { %>
+        <small style="color:var(--text-muted);">Current: <%= pkg.main_image %></small>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label for="gallery_files">Add Gallery Images (Up to 8)</label>
+      <input type="file" id="gallery_files" name="gallery_files" multiple accept="image/jpeg,image/png,image/webp">
+      <label style="margin-top:0.35rem; font-weight:400;"><input type="checkbox" name="clear_gallery" value="1"> Clear existing gallery images</label>
+    </div>
+
+    <div class="form-group">
+      <label><input type="checkbox" name="is_published" value="1" <%= (!pkg || pkg.is_published) ? 'checked' : '' %>> Publish on Public Website</label>
+    </div>
+
+    <div class="form-group">
+      <label><input type="checkbox" name="is_featured" value="1" <%= (pkg && pkg.is_featured) ? 'checked' : '' %>> Feature on Homepage</label>
+    </div>
+
+    <div class="form-group full" style="margin-top:0.5rem;">
+      <button type="submit" class="btn btn-gold">Save Package</button>
+    </div>
+  </div>
+</form>
+
+<%- include('partials/layout-bottom') %>

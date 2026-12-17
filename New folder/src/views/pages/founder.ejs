@@ -1,0 +1,51 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%
+  const founderRow = content.founder_profile || {};
+  const founder = safeJsonParse(founderRow.body, {});
+%>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/about">About</a> <span>/</span> <span>Our Founder</span></div>
+    <div class="eyebrow">Leadership Profile</div>
+    <h1><%= founderRow.title || 'MILINDA GUNASEKARE' %></h1>
+    <p class="lead" style="color:var(--gold-light);"><%= founderRow.subtitle || 'Founder & Managing Director' %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="founder-box">
+      <div>
+        <div class="founder-portrait-frame">
+          <img src="<%= settings.founder_photo_url || '/images/founder-placeholder.svg' %>" alt="Founder Portrait Placeholder — Milinda Gunasekare">
+        </div>
+        <% if (!settings.founder_photo_url || settings.founder_photo_url.includes('founder-placeholder')) { %>
+          <p style="font-size:0.8rem; color:var(--text-muted); text-align:center; margin-top:0.7rem;">
+            Founder portrait placeholder — genuine photograph will be uploaded by the owner via Admin Settings.
+          </p>
+        <% } %>
+      </div>
+
+      <div>
+        <div class="eyebrow">Professional Background</div>
+        <h2><%= founderRow.title || 'MILINDA GUNASEKARE' %></h2>
+        <div style="color:var(--gold); font-weight:600; margin-bottom:1.1rem;"><%= founderRow.subtitle || 'Founder & Managing Director' %></div>
+        <p class="lead" style="font-size:1.05rem;"><%= founder.background %></p>
+
+        <div class="gold-divider"></div>
+        <h3 style="color:var(--gold);">Official Founder Message</h3>
+        <div class="founder-quote" style="font-style:normal; white-space:pre-line; line-height:1.8;"><%= founder.message %></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.75rem;">
+          <a href="/inquire" class="btn btn-gold">Plan a Journey With Us</a>
+          <a href="/team" class="btn btn-outline">View Our Team Structure</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= pageTitle %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/milvora.css">
+</head>
+<body style="display:flex; align-items:center; justify-content:center; min-height:100vh; padding:1.5rem;">
+  <div class="form-card" style="max-width:440px; width:100%;">
+    <div style="text-align:center; margin-bottom:1.5rem;">
+      <img src="/images/logo-placeholder.svg" alt="Milvora Logo" style="width:52px; height:52px; margin:0 auto 0.75rem;">
+      <div class="eyebrow" style="justify-content:center;">Protected Console</div>
+      <h1 style="font-size:1.75rem;">Administrator Sign In</h1>
+    </div>
+
+    <% if (notice) { %><div class="alert alert-success"><%= notice %></div><% } %>
+    <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+    <form method="POST" action="/admin/login" class="form-grid" style="grid-template-columns:1fr;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="form-group">
+        <label for="email">Administrator Email</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-gold">Sign In to Admin Dashboard</button>
+    </form>
+
+    <div style="display:flex; justify-content:space-between; margin-top:1.25rem; font-size:0.86rem;">
+      <a href="/admin/forgot-password">Forgot Password?</a>
+      <a href="/">&larr; Public Website</a>
+    </div>
+  </div>
+</body>
+</html>

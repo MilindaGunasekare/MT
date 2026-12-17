@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<% const destIntro = content.destinations_intro || {}; %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Destinations</span></div>
+    <div class="eyebrow">Confirmed Outbound Destinations</div>
+    <h1>International Destinations</h1>
+    <p class="lead" style="max-width:760px;"><%= destIntro.body %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      <% destinations.forEach(function(dest) { %>
+        <article class="card">
+          <div class="card-media">
+            <img src="<%= dest.image_url %>" alt="<%= dest.name %> destination visual" loading="lazy">
+            <span class="card-badge"><%= dest.country_label %></span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><%= countMap[dest.id] || 0 %> Published Package<%= (countMap[dest.id] === 1) ? '' : 's' %> &bull; Custom Tours Available</div>
+            <h2 class="card-title" style="font-size:1.45rem;"><%= dest.name %></h2>
+            <p style="font-size:0.9rem; color:var(--gold-light); margin-bottom:0.5rem;"><%= dest.tagline %></p>
+            <p style="font-size:0.9rem;"><%= dest.description %></p>
+            <div class="card-footer">
+              <a href="/destinations/<%= dest.slug %>" class="btn btn-outline btn-sm">View Packages</a>
+              <div style="display:flex; gap:0.45rem;">
+                <a href="/inquire?destination=<%= encodeURIComponent(dest.name) %>" class="btn btn-gold btn-sm">Enquire Now</a>
+                <a href="<%= buildWhatsAppLink(settings.whatsapp_url, 'Hello Milvora Travels & Tours, I would like information about tours to ' + dest.name + '.') %>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+
+    <div class="alert alert-notice" style="margin-top:2.5rem;">
+      <strong>Illustrative Imagery Notice:</strong> Destination visuals showcase the travel atmosphere of each region and are not presented as personal customer trip photographs. Looking for a tailored itinerary? <a href="/inquire">Submit a custom inquiry</a>.
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

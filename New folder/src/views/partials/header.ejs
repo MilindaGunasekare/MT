@@ -1,0 +1,108 @@
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <div class="top-bar-links">
+      <a href="tel:<%= settings.telephone_primary.replace(/\s+/g, '') %>" aria-label="Call primary telephone">
+        <span>&#9742;</span> <%= settings.telephone_primary %>
+      </a>
+      <a href="<%= settings.whatsapp_url %>" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <span>&#9993;</span> WhatsApp: <%= settings.whatsapp_number %>
+      </a>
+      <span>&#9200; <%= settings.business_hours %></span>
+    </div>
+    <div class="top-bar-links">
+      <div class="lang-switch" aria-label="Language selection">
+        <a href="/lang/en" class="<%= lang === 'en' ? 'active' : '' %>">EN</a>
+        <span>|</span>
+        <a href="/lang/si" class="<%= lang === 'si' ? 'active' : '' %>" title="Sinhala language scaffolding">සිංහල</a>
+      </div>
+      <% if (currentAdmin) { %>
+        <a href="/admin" style="color: var(--gold); font-weight: 600;">Admin Console</a>
+      <% } else { %>
+        <a href="/admin/login" style="opacity: 0.75;">Admin</a>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container navbar">
+    <a href="/" class="brand-lockup">
+      <% if (settings.logo_url && settings.logo_is_placeholder !== '1') { %>
+        <img src="<%= settings.logo_url %>" alt="<%= settings.company_name %> Official Logo" class="brand-logo-img">
+      <% } else { %>
+        <div class="brand-placeholder-badge">
+          <img src="/images/logo-placeholder.svg" alt="Milvora Logo Placeholder" class="brand-logo-img">
+        </div>
+      <% } %>
+      <div class="brand-text-wrap">
+        <span class="brand-name"><%= settings.company_name %></span>
+        <span class="brand-tagline"><%= settings.tagline %></span>
+        <% if (!settings.logo_url || settings.logo_is_placeholder === '1') { %>
+          <span class="brand-placeholder-tag"><%= t.brand.logoPlaceholderLabel %></span>
+        <% } %>
+      </div>
+    </a>
+
+    <nav aria-label="Main Navigation">
+      <ul class="nav-links">
+        <li><a href="/" class="<%= currentPath === '/' ? 'active' : '' %>"><%= t.nav.home %></a></li>
+        <li class="nav-dropdown">
+          <a href="/about" data-dropdown-trigger aria-expanded="false" aria-haspopup="true" class="nav-dropdown-toggle <%= ['/about','/founder','/team','/vision-mission','/careers'].includes(currentPath) ? 'active' : '' %>"><%= t.nav.about %> &#9662;</a>
+          <div class="nav-dropdown-menu">
+            <a href="/about"><%= t.nav.about %></a>
+            <a href="/founder"><%= t.nav.founder %></a>
+            <a href="/team"><%= t.nav.team %></a>
+            <a href="/vision-mission"><%= t.nav.vision %></a>
+            <a href="/careers">Careers / Join Our Team</a>
+          </div>
+        </li>
+        <li><a href="/services" class="<%= currentPath === '/services' ? 'active' : '' %>"><%= t.nav.services %></a></li>
+        <li><a href="/packages" class="<%= currentPath.startsWith('/packages') ? 'active' : '' %>"><%= t.nav.packages %></a></li>
+        <li><a href="/destinations" class="<%= currentPath.startsWith('/destinations') ? 'active' : '' %>"><%= t.nav.destinations %></a></li>
+        <li class="nav-dropdown">
+          <a href="/gallery" data-dropdown-trigger aria-expanded="false" aria-haspopup="true" class="nav-dropdown-toggle <%= ['/gallery','/videos','/reviews','/blog','/faq'].includes(currentPath) ? 'active' : '' %>">Explore &#9662;</a>
+          <div class="nav-dropdown-menu">
+            <a href="/gallery"><%= t.nav.gallery %></a>
+            <a href="/videos"><%= t.nav.videos %></a>
+            <a href="/reviews"><%= t.nav.reviews %></a>
+            <a href="/blog"><%= t.nav.blog %></a>
+            <a href="/faq"><%= t.nav.faq %></a>
+          </div>
+        </li>
+        <li><a href="/contact" class="<%= currentPath === '/contact' ? 'active' : '' %>"><%= t.nav.contact %></a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-cta-group">
+      <a href="/inquire" class="btn btn-gold btn-sm"><%= t.nav.enquire %></a>
+    </div>
+
+    <button id="mobileMenuBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobileNav" aria-label="Toggle Menu">&#9776;</button>
+  </div>
+
+  <div id="mobileNav" class="mobile-nav">
+    <ul class="mobile-nav-list">
+      <li><a href="/"><%= t.nav.home %></a></li>
+      <li><a href="/about"><%= t.nav.about %></a></li>
+      <li><a href="/founder"><%= t.nav.founder %></a></li>
+      <li><a href="/team"><%= t.nav.team %></a></li>
+      <li><a href="/vision-mission"><%= t.nav.vision %></a></li>
+      <li><a href="/services"><%= t.nav.services %></a></li>
+      <li><a href="/packages"><%= t.nav.packages %></a></li>
+      <li><a href="/destinations"><%= t.nav.destinations %></a></li>
+      <li><a href="/gallery"><%= t.nav.gallery %></a></li>
+      <li><a href="/videos"><%= t.nav.videos %></a></li>
+      <li><a href="/reviews"><%= t.nav.reviews %></a></li>
+      <li><a href="/blog"><%= t.nav.blog %></a></li>
+      <li><a href="/faq"><%= t.nav.faq %></a></li>
+      <li><a href="/contact"><%= t.nav.contact %></a></li>
+      <li style="margin-top:0.75rem;"><a href="/inquire" class="btn btn-gold" style="text-align:center;"><%= t.nav.enquire %></a></li>
+    </ul>
+  </div>
+</header>
+<% if (lang === 'si' && t.notice) { %>
+<div style="background: rgba(214,181,74,0.12); border-bottom: 1px solid var(--border-subtle); padding: 0.45rem 0; font-size: 0.82rem; text-align: center; color: var(--ivory);">
+  <div class="container"><%= t.notice %></div>
+</div>
+<% } %>
+<main id="main-content">

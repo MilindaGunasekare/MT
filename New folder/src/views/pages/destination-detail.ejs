@@ -1,0 +1,85 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<% const highlights = safeJsonParse(destination.highlights_json, []); %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/destinations">Destinations</a> <span>/</span> <span><%= destination.name %></span></div>
+    <div class="eyebrow"><%= destination.country_label %></div>
+    <h1><%= destination.name %></h1>
+    <p class="lead" style="max-width:740px;"><%= destination.tagline %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2" style="gap:2.5rem; align-items:start;">
+    <div class="card">
+      <div class="card-media">
+        <img src="<%= destination.image_url %>" alt="<%= destination.name %> travel showcase">
+        <span class="card-badge">Illustrative Destination Visual</span>
+      </div>
+    </div>
+
+    <div>
+      <h2>Discover <%= destination.name %></h2>
+      <div class="gold-divider"></div>
+      <p class="lead" style="font-size:1.03rem;"><%= destination.description %></p>
+      <% if (destination.best_time) { %>
+        <p><strong>Recommended Travel Window:</strong> <%= destination.best_time %></p>
+      <% } %>
+      <% if (highlights.length > 0) { %>
+        <h3 style="margin-top:1.5rem; color:var(--gold);">Signature Highlights</h3>
+        <ul style="padding-left:1.25rem; color:var(--text-secondary);">
+          <% highlights.forEach(function(h) { %>
+            <li style="margin-bottom:0.45rem;"><%= h %></li>
+          <% }); %>
+        </ul>
+      <% } %>
+      <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.75rem;">
+        <a href="/inquire?destination=<%= encodeURIComponent(destination.name) %>" class="btn btn-gold">Enquire About <%= destination.name %></a>
+        <a href="<%= buildWhatsAppLink(settings.whatsapp_url, 'Hello Milvora Travels & Tours, I am interested in a holiday package to ' + destination.name + '.') %>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Inquiry</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Curated Itineraries</div>
+      <h2>Related Packages for <%= destination.name %></h2>
+    </div>
+    <% if (relatedPackages.length === 0) { %>
+      <div class="form-card">
+        <p class="lead">No fixed packages are currently listed for <%= destination.name %>, as all itineraries are tailored on request.</p>
+        <a href="/inquire?destination=<%= encodeURIComponent(destination.name) %>" class="btn btn-gold">Request a Custom <%= destination.name %> Itinerary</a>
+      </div>
+    <% } else { %>
+      <div class="grid grid-3">
+        <% relatedPackages.forEach(function(pkg) { %>
+          <article class="card">
+            <div class="card-media">
+              <img src="<%= pkg.main_image || destination.image_url %>" alt="<%= pkg.title %>" loading="lazy">
+              <span class="card-badge"><%= pkg.category %></span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><%= pkg.duration || 'Customizable' %></div>
+              <h3 class="card-title"><a href="/packages/<%= pkg.slug %>" style="color:inherit;"><%= pkg.title %></a></h3>
+              <p style="font-size:0.9rem;"><%= pkg.short_description %></p>
+              <div class="card-footer">
+                <span class="price-tag"><%= formatPackagePrice(pkg) %></span>
+                <div style="display:flex; gap:0.45rem;">
+                  <a href="/packages/<%= pkg.slug %>" class="btn btn-outline btn-sm">Details</a>
+                  <a href="/inquire?packageId=<%= pkg.id %>&destination=<%= encodeURIComponent(destination.name) %>" class="btn btn-gold btn-sm">Enquire</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="section">
+  <div class="container" style="max-width:680px; text-align:center;">
+    <div class="eyebrow" style="justify-content:center;">Error <%= statusCode || 404 %></div>
+    <h1><%= pageTitle %></h1>
+    <p class="lead"><%= message %></p>
+    <div style="display:flex; justify-content:center; gap:0.85rem; margin-top:1.75rem;">
+      <a href="/" class="btn btn-gold">Return Home</a>
+      <a href="/packages" class="btn btn-outline">Explore Packages</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

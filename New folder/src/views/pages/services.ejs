@@ -1,0 +1,37 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Our Services</span></div>
+    <div class="eyebrow">Comprehensive Travel Care</div>
+    <h1>Our Official Travel Services</h1>
+    <p class="lead" style="max-width:740px;">Twelve specialized travel solutions designed to support individual travellers, couples, families, groups, and corporate clients with honesty and care.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      <% services.forEach(function(svc, idx) { %>
+        <article id="<%= svc.slug %>" class="service-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+            <div class="service-icon" style="margin-bottom:0;">
+              <%- include('../partials/service-icon', { iconName: svc.icon_name }) %>
+            </div>
+            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Service <%= String(idx + 1).padStart(2, '0') %></span>
+          </div>
+          <h3><%= svc.title %></h3>
+          <div style="color:var(--gold); font-size:0.88rem; font-weight:600; margin-bottom:0.65rem;"><%= svc.short_description %></div>
+          <p style="font-size:0.93rem; flex:1;"><%= svc.full_description %></p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1.2rem;">
+            <a href="/inquire?service=<%= encodeURIComponent(svc.title) %>" class="btn btn-gold btn-sm">Enquire Now</a>
+            <a href="<%= buildWhatsAppLink(settings.whatsapp_url, 'Hello Milvora Travels & Tours, I would like to enquire about ' + svc.title + '.') %>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">WhatsApp</a>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

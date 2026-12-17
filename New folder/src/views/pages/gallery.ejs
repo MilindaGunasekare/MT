@@ -1,0 +1,57 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Travel Gallery</span></div>
+    <div class="eyebrow">Visual Experiences</div>
+    <h1>Travel Gallery &amp; Destination Highlights</h1>
+    <p class="lead" style="max-width:740px;">Explore destination imagery, luxury stay inspiration, and island escapes. Illustrative visuals represent the ambiance of our featured destinations; authentic client trip photography will be uploaded by Milvora Travels &amp; Tours.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar">
+      <a href="/gallery" class="filter-pill <%= !selectedCategory ? 'active' : '' %>">All Highlights</a>
+      <% categories.forEach(function(cat) { %>
+        <a href="/gallery?category=<%= encodeURIComponent(cat) %>" class="filter-pill <%= selectedCategory === cat ? 'active' : '' %>"><%= cat %></a>
+      <% }); %>
+    </div>
+
+    <div class="grid grid-3">
+      <% items.forEach(function(item) { %>
+        <article class="card">
+          <a href="<%= item.media_url %>"
+             class="card-media"
+             data-lightbox-src="<%= item.media_url %>"
+             data-lightbox-title="<%= item.title %>"
+             data-lightbox-caption="<%= item.caption %>">
+            <img src="<%= item.media_url %>" alt="<%= item.title %>" loading="lazy">
+            <span class="card-badge"><%= item.is_illustrative ? 'Illustrative Showcase' : item.category %></span>
+          </a>
+          <div class="card-body">
+            <div class="card-meta"><%= item.category %></div>
+            <h3 class="card-title"><%= item.title %></h3>
+            <p style="font-size:0.86rem; margin:0;"><%= item.caption %></p>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<div id="galleryLightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Gallery Image Preview">
+  <div class="lightbox-inner">
+    <div style="display:flex; justify-content:space-between; align-items:center; padding:0.85rem 1.25rem; border-bottom:1px solid var(--border-soft);">
+      <strong id="lightboxTitle" style="color:var(--gold-light);"></strong>
+      <button id="lightboxClose" type="button" class="btn btn-outline btn-sm">Close &times;</button>
+    </div>
+    <img id="lightboxImage" src="" alt="" style="width:100%; max-height:70vh; object-fit:contain; background:#040B16;">
+    <div style="padding:0.9rem 1.25rem;">
+      <p id="lightboxCaption" style="margin:0; font-size:0.88rem;"></p>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

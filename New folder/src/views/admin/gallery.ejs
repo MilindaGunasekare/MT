@@ -1,0 +1,97 @@
+<%- include('partials/layout-top') %>
+
+<div class="form-card" style="margin-bottom:2rem;">
+  <h2 style="font-size:1.35rem;">Upload Gallery Image or Travel Video</h2>
+  <form method="POST" action="/admin/gallery/save?_csrf=<%= encodeURIComponent(csrfToken) %>" enctype="multipart/form-data" class="form-grid">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="form-group">
+      <label>Title <span class="req-star">*</span></label>
+      <input type="text" name="title" required placeholder="e.g. Maldives Sunset Jetty">
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <input type="text" name="category" value="Destinations" placeholder="Destinations, Luxury Stays, Beach & Islands...">
+    </div>
+    <div class="form-group">
+      <label>Media Type</label>
+      <select name="media_type">
+        <option value="image">Image (JPG/PNG/WebP)</option>
+        <option value="video">Video (MP4/WebM up to 50MB)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Upload File</label>
+      <input type="file" name="media_file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
+    </div>
+    <div class="form-group">
+      <label>Or Existing Media Path</label>
+      <input type="text" name="media_url_text" placeholder="/images/...">
+    </div>
+    <div class="form-group">
+      <label>Display Order</label>
+      <input type="number" name="sort_order" value="10">
+    </div>
+    <div class="form-group full">
+      <label>Caption</label>
+      <input type="text" name="caption" placeholder="Short descriptive caption">
+    </div>
+    <div class="form-group full">
+      <label><input type="checkbox" name="is_illustrative" value="1"> Mark as Illustrative Visual (uncheck for genuine company photos/videos)</label>
+    </div>
+    <div class="form-group full">
+      <button type="submit" class="btn btn-gold">Upload &amp; Add to Gallery</button>
+    </div>
+  </form>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Preview</th>
+        <th>Title &amp; Caption</th>
+        <th>Type / Category</th>
+        <th>Order</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% items.forEach(function(item) { %>
+        <tr>
+          <td style="width:120px;">
+            <% if (item.media_type === 'image') { %>
+              <img src="<%= item.media_url %>" alt="" style="width:100px; height:64px; object-fit:cover; border-radius:6px;">
+            <% } else { %>
+              <span class="badge">VIDEO</span>
+            <% } %>
+          </td>
+          <td>
+            <strong><%= item.title %></strong><br>
+            <small style="color:var(--text-muted);"><%= item.caption %></small>
+          </td>
+          <td>
+            <span class="badge"><%= item.media_type %></span>
+            <div style="font-size:0.82rem; margin-top:0.25rem;"><%= item.category %></div>
+          </td>
+          <td><%= item.sort_order %></td>
+          <td><span class="badge <%= item.is_published ? 'badge-green' : 'badge-muted' %>"><%= item.is_published ? 'Published' : 'Hidden' %></span></td>
+          <td>
+            <div style="display:flex; gap:0.45rem;">
+              <form method="POST" action="/admin/gallery/<%= item.id %>/toggle">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="btn btn-outline btn-sm"><%= item.is_published ? 'Hide' : 'Publish' %></button>
+              </form>
+              <form method="POST" action="/admin/gallery/<%= item.id %>/delete" onsubmit="return confirm('Remove this media item?');">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="btn btn-outline btn-sm" style="color:#FECACA;">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/layout-bottom') %>

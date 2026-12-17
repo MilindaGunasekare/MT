@@ -1,0 +1,60 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<% const about = content.home_about || {}; %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>About Us</span></div>
+    <div class="eyebrow">Who We Are</div>
+    <h1>About Milvora Travels &amp; Tours</h1>
+    <p class="lead" style="max-width:740px;">A trusted Sri Lankan and international travel agency dedicated to making extraordinary journeys accessible, personal, and memorable.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid grid-2" style="gap:3rem; align-items:center;">
+    <div>
+      <div class="eyebrow">Our Story &amp; Positioning</div>
+      <h2><%= about.title %></h2>
+      <div class="gold-divider"></div>
+      <p><%= about.body %></p>
+      <p>We proudly serve individual travellers, couples and honeymooners, families, group explorers, corporate clients, and customers seeking reliable flight ticketing, hotel reservations, visa guidance, airport transfers, and expert travel consultation.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.5rem;">
+        <a href="/founder" class="btn btn-gold">Meet Our Founder</a>
+        <a href="/services" class="btn btn-outline">Explore 12 Services</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-media">
+        <img src="/images/exp-honeymoon.jpg" alt="Illustrative bespoke luxury hospitality" loading="lazy">
+        <span class="card-badge">Illustrative Travel Visual</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-title">Every Traveller Treated Like Family</h3>
+        <p style="margin:0;">Our manual consultation-first workflow ensures every traveller receives clear advice, honest quotations in LKR or USD, and attentive support before, during, and after travel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="grid grid-3">
+      <div class="service-card">
+        <h3>Tailored Around Your Budget</h3>
+        <p>Whether arranging an accessible family getaway or a bespoke honeymoon escape, we build practical, transparent itineraries around your financial comfort.</p>
+      </div>
+      <div class="service-card">
+        <h3>Eight Confirmed Destinations</h3>
+        <p>Focused expertise across Thailand, Malaysia, Singapore, Dubai / UAE, Vietnam, Maldives, Indonesia / Bali, and India.</p>
+      </div>
+      <div class="service-card">
+        <h3>24/7 Online Customer Support</h3>
+        <p>Direct human assistance via WhatsApp (<%= settings.whatsapp_number %>), telephone, and email from Keppetipola, Badulla, Sri Lanka to travellers worldwide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

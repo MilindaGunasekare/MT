@@ -1,0 +1,62 @@
+<%- include('partials/layout-top') %>
+
+<div class="form-card" style="margin-bottom:2rem;">
+  <h2 style="font-size:1.35rem;"><%= editPost ? 'Edit Article' : 'Create Blog Article / Travel Guide' %></h2>
+  <form method="POST" action="/admin/blog/save?_csrf=<%= encodeURIComponent(csrfToken) %>" enctype="multipart/form-data" class="form-grid">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="id" value="<%= editPost ? editPost.id : '' %>">
+    <input type="hidden" name="existing_featured_image" value="<%= editPost ? editPost.featured_image : '' %>">
+
+    <div class="form-group"><label>Article Title <span class="req-star">*</span></label><input type="text" name="title" required value="<%= editPost ? editPost.title : '' %>"></div>
+    <div class="form-group">
+      <label>Category</label>
+      <select name="category">
+        <% BLOG_CATEGORIES.forEach(function(cat) { %>
+          <option value="<%= cat %>" <%= (editPost && editPost.category === cat) ? 'selected' : '' %>><%= cat %></option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="form-group"><label>URL Slug (optional)</label><input type="text" name="slug" value="<%= editPost ? editPost.slug : '' %>"></div>
+    <div class="form-group"><label>Featured Image</label><input type="file" name="featured_image_file" accept="image/jpeg,image/png,image/webp"></div>
+    <div class="form-group full"><label>Excerpt</label><textarea name="excerpt" rows="2"><%= editPost ? editPost.excerpt : '' %></textarea></div>
+    <div class="form-group full"><label>Article Content <span class="req-star">*</span></label><textarea name="content" rows="7" required><%= editPost ? editPost.content : '' %></textarea></div>
+    <div class="form-group full"><label><input type="checkbox" name="is_published" value="1" <%= (!editPost || editPost.is_published) ? 'checked' : '' %>> Publish Article</label></div>
+    <div class="form-group full" style="display:flex; flex-direction:row; gap:0.75rem;">
+      <button type="submit" class="btn btn-gold"><%= editPost ? 'Update Article' : 'Publish / Save Article' %></button>
+      <% if (editPost) { %><a href="/admin/blog" class="btn btn-outline">Cancel Edit</a><% } %>
+    </div>
+  </form>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% posts.forEach(function(p) { %>
+        <tr>
+          <td><strong><%= p.title %></strong><br><small style="color:var(--text-muted);">/blog/<%= p.slug %></small></td>
+          <td><span class="badge"><%= p.category %></span></td>
+          <td><span class="badge <%= p.is_published ? 'badge-green' : 'badge-muted' %>"><%= p.is_published ? 'Published' : 'Draft' %></span></td>
+          <td>
+            <div style="display:flex; gap:0.45rem;">
+              <a href="/admin/blog?edit=<%= p.id %>" class="btn btn-outline btn-sm">Edit</a>
+              <form method="POST" action="/admin/blog/<%= p.id %>/delete" onsubmit="return confirm('Delete this article?');">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="btn btn-outline btn-sm" style="color:#FECACA;">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/layout-bottom') %>

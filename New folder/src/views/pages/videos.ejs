@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Travel Videos</span></div>
+    <div class="eyebrow">Cinematic Highlights</div>
+    <h1>Travel Videos &amp; Experiences</h1>
+    <p class="lead" style="max-width:740px;">Destination highlights and curated travel previews. Real travel video reels can be uploaded anytime via the Milvora Admin Dashboard.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <% if (videos.length === 0) { %>
+      <div class="form-card" style="max-width:760px; margin:0 auto; text-align:center;">
+        <div class="eyebrow" style="justify-content:center;">Coming Soon</div>
+        <h2>Travel Video Collection Is Being Curated</h2>
+        <p>We preserve authenticity by publishing only verified video footage and official promotional reels uploaded by our team. In the meantime, explore our <a href="/gallery">Travel Gallery</a> or request destination insights via WhatsApp.</p>
+        <div style="display:flex; justify-content:center; gap:0.85rem; flex-wrap:wrap; margin-top:1.25rem;">
+          <a href="/gallery" class="btn btn-gold">View Travel Gallery</a>
+          <a href="/destinations" class="btn btn-outline">Explore Destinations</a>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="grid grid-2">
+        <% videos.forEach(function(vid) { %>
+          <article class="card">
+            <div style="background:#040C18;">
+              <video controls preload="metadata" style="width:100%; max-height:380px;" <%= vid.thumbnail_url ? 'poster="' + vid.thumbnail_url + '"' : '' %>>
+                <source src="<%= vid.media_url %>">
+                Your browser does not support embedded video playback.
+              </video>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><%= vid.category %> <% if (vid.is_illustrative) { %>&bull; Illustrative<% } %></div>
+              <h3 class="card-title"><%= vid.title %></h3>
+              <p style="margin:0; font-size:0.9rem;"><%= vid.caption %></p>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

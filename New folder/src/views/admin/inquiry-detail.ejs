@@ -1,0 +1,83 @@
+<%- include('partials/layout-top') %>
+
+<div style="margin-bottom:1.25rem;">
+  <a href="/admin/inquiries" class="btn btn-outline btn-sm">&larr; Back to All Inquiries</a>
+</div>
+
+<div class="grid grid-2" style="gap:1.5rem; align-items:start;">
+  <div class="form-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h2 style="margin:0;"><%= inquiry.reference_code %></h2>
+      <span class="badge <%= inquiry.status === 'Confirmed' ? 'badge-green' : '' %>"><%= inquiry.status %></span>
+    </div>
+
+    <div style="display:grid; gap:0.65rem; font-size:0.93rem;">
+      <div><strong>Full Name:</strong> <%= inquiry.full_name %></div>
+      <div><strong>Email:</strong> <a href="mailto:<%= inquiry.email %>"><%= inquiry.email %></a></div>
+      <div><strong>Contact / WhatsApp:</strong> <%= inquiry.phone_whatsapp %></div>
+      <div><strong>Destination:</strong> <%= inquiry.destination || 'Not specified' %></div>
+      <div><strong>Selected Package:</strong> <%= inquiry.package_title_snapshot || 'None' %></div>
+      <div><strong>Service Interest:</strong> <%= inquiry.service_interest || 'Tour Package / General' %></div>
+      <div><strong>Preferred Travel Date:</strong> <%= inquiry.preferred_travel_date || 'Flexible' %></div>
+      <div><strong>Travellers:</strong> <%= inquiry.total_travellers %> Total (<%= inquiry.adults %> Adults, <%= inquiry.children %> Children)</div>
+      <div><strong>Estimated Budget:</strong> <%= inquiry.estimated_budget ? `${inquiry.currency} ${inquiry.estimated_budget}` : 'Not specified' %></div>
+      <div><strong>Submitted Via:</strong> <%= inquiry.source_page %> on <%= inquiry.created_at %></div>
+      <div style="margin-top:0.5rem; padding:0.9rem; background:var(--bg-main); border:1px solid var(--border-soft); border-radius:var(--radius-sm);">
+        <strong style="color:var(--gold);">Additional Requirements:</strong><br>
+        <div style="white-space:pre-line; margin-top:0.35rem;"><%= inquiry.additional_requirements || 'None provided.' %></div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1.35rem;">
+      <a href="https://wa.me/<%= inquiry.phone_whatsapp.replace(/[^0-9]/g, '') %>?text=<%= encodeURIComponent('Hello ' + inquiry.full_name + ', regarding your Milvora Travels & Tours inquiry ' + inquiry.reference_code + '...') %>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">Reply via Customer WhatsApp</a>
+      <a href="mailto:<%= inquiry.email %>?subject=<%= encodeURIComponent('Milvora Travels & Tours — Quotation Inquiry ' + inquiry.reference_code) %>" class="btn btn-outline btn-sm">Email Customer</a>
+      <a href="tel:<%= inquiry.phone_whatsapp.replace(/\s+/g, '') %>" class="btn btn-outline btn-sm">Call Customer</a>
+    </div>
+  </div>
+
+  <div>
+    <div class="form-card" style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1.3rem;">Update Status &amp; Add Internal Note</h2>
+      <form method="POST" action="/admin/inquiries/<%= inquiry.id %>/update" class="form-grid" style="grid-template-columns:1fr;">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="form-group">
+          <label for="status">Inquiry Status</label>
+          <select id="status" name="status">
+            <% INQUIRY_STATUSES.forEach(function(st) { %>
+              <option value="<%= st %>" <%= inquiry.status === st ? 'selected' : '' %>><%= st %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="note">Internal Staff Note (Private — never visible publicly)</label>
+          <textarea id="note" name="note" rows="4" placeholder="Record call notes, quotation amount, bank transfer verification, or follow-up plan..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold">Save Update &amp; Note</button>
+      </form>
+    </div>
+
+    <div class="form-card">
+      <h2 style="font-size:1.25rem;">Inquiry History &amp; Audit Notes</h2>
+      <% if (notes.length === 0) { %>
+        <p style="color:var(--text-muted);">No history entries yet.</p>
+      <% } else { %>
+        <div style="display:grid; gap:0.8rem;">
+          <% notes.forEach(function(n) { %>
+            <div style="padding:0.85rem; background:var(--bg-main); border:1px solid var(--border-soft); border-radius:var(--radius-sm);">
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--gold-light); margin-bottom:0.35rem;">
+                <strong><%= n.admin_name %></strong>
+                <span><%= n.created_at %></span>
+              </div>
+              <% if (n.status_from || n.status_to) { %>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.35rem;">Status: <%= n.status_from || 'Start' %> &rarr; <strong><%= n.status_to %></strong></div>
+              <% } %>
+              <div style="font-size:0.9rem; white-space:pre-line;"><%= n.note %></div>
+            </div>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/layout-bottom') %>

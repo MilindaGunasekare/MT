@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Illustrative cultural heritage expedition artwork">
+  <defs>
+    <linearGradient id="skyC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050F1E"/><stop offset="58%" stop-color="#10233B"/><stop offset="100%" stop-color="#3B3220"/>
+    </linearGradient>
+    <radialGradient id="glowC" cx="50%" cy="56%" r="45%">
+      <stop offset="0%" stop-color="#D6B54A" stop-opacity="0.45"/><stop offset="100%" stop-color="#071426" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#skyC)"/>
+  <rect width="1200" height="750" fill="url(#glowC)"/>
+  <path d="M0,530 L220,380 L430,490 L690,330 L940,465 L1200,360 L1200,750 L0,750 Z" fill="#09182D"/>
+  <path d="M0,590 L310,490 L600,565 L910,455 L1200,545 L1200,750 L0,750 Z" fill="#06101F"/>
+  <!-- Heritage Stone Archway -->
+  <g transform="translate(460, 290)" stroke="#D6B54A" stroke-width="2.5" fill="none">
+    <path d="M20,250 L20,120 Q140,10 260,120 L260,250"/>
+    <path d="M55,250 L55,135 Q140,55 225,135 L225,250" stroke-opacity="0.65"/>
+    <circle cx="140" cy="140" r="14" fill="#D6B54A" fill-opacity="0.4"/>
+  </g>
+</svg>
