@@ -1,0 +1,156 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%
+  const gallery = safeJsonParse(pkg.gallery_json, []);
+  const itinerary = safeJsonParse(pkg.itinerary_json, []);
+  const inclusions = safeJsonParse(pkg.inclusions_json, []);
+  const exclusions = safeJsonParse(pkg.exclusions_json, []);
+  const waMsg = 'Hello Milvora Travels & Tours, I would like to enquire about the package: ' + pkg.title + (pkg.destination_name ? ' (' + pkg.destination_name + ')' : '') + '.';
+%>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="/">Home</a> <span>/</span>
+      <a href="/packages">Tour Packages</a> <span>/</span>
+      <span><%= pkg.title %></span>
+    </div>
+    <div class="eyebrow"><%= pkg.category %></div>
+    <h1><%= pkg.title %></h1>
+    <div style="display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center; color:var(--ivory); margin-top:0.5rem;">
+      <span><strong>Destination:</strong> <%= pkg.destination_name || 'International' %></span>
+      <span>&bull;</span>
+      <span><strong>Duration:</strong> <%= pkg.duration || 'Flexible' %></span>
+      <span>&bull;</span>
+      <span class="price-tag" style="font-size:1.25rem;"><%= formatPackagePrice(pkg) %></span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="pkg-detail-grid">
+      <div>
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div class="card-media">
+            <img src="<%= pkg.main_image || '/images/dest-thailand.jpg' %>" alt="<%= pkg.title %>">
+            <span class="card-badge"><%= pkg.category %></span>
+          </div>
+        </div>
+
+        <% if (gallery.length > 0) { %>
+          <div class="grid grid-3" style="gap:0.85rem; margin-bottom:2rem;">
+            <% gallery.forEach(function(imgUrl, idx) { %>
+              <div class="card">
+                <div class="card-media">
+                  <img src="<%= imgUrl %>" alt="<%= pkg.title %> image <%= idx + 1 %>" loading="lazy">
+                </div>
+              </div>
+            <% }); %>
+          </div>
+        <% } %>
+
+        <h2>Overview</h2>
+        <div class="gold-divider"></div>
+        <p style="white-space:pre-line;"><%= pkg.full_description %></p>
+
+        <% if (itinerary.length > 0) { %>
+          <h2 style="margin-top:2.25rem;">Suggested Itinerary</h2>
+          <div class="gold-divider"></div>
+          <% itinerary.forEach(function(stop, i) { %>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" data-accordion-trigger="itin-<%= i %>" aria-expanded="<%= i === 0 ? 'true' : 'false' %>">
+                <span><strong style="color:var(--gold); margin-right:0.5rem;"><%= stop.day %>:</strong> <%= stop.title %></span>
+                <span>+</span>
+              </button>
+              <div id="itin-<%= i %>" class="accordion-panel" <%= i === 0 ? '' : 'hidden' %>>
+                <p style="margin:0.75rem 0 0;"><%= stop.detail %></p>
+              </div>
+            </div>
+          <% }); %>
+        <% } %>
+
+        <div class="grid grid-2" style="margin-top:2.25rem;">
+          <div class="form-card" style="padding:1.5rem;">
+            <h3 style="color:var(--gold);">Inclusions</h3>
+            <% if (inclusions.length === 0) { %>
+              <p>Confirmed in your customized quotation.</p>
+            <% } else { %>
+              <ul style="padding-left:1.15rem; margin:0; color:var(--text-secondary);">
+                <% inclusions.forEach(function(inc) { %><li style="margin-bottom:0.4rem;"><%= inc %></li><% }); %>
+              </ul>
+            <% } %>
+          </div>
+          <div class="form-card" style="padding:1.5rem;">
+            <h3 style="color:var(--gold);">Exclusions</h3>
+            <% if (exclusions.length === 0) { %>
+              <p>Detailed in your customized quotation.</p>
+            <% } else { %>
+              <ul style="padding-left:1.15rem; margin:0; color:var(--text-secondary);">
+                <% exclusions.forEach(function(exc) { %><li style="margin-bottom:0.4rem;"><%= exc %></li><% }); %>
+              </ul>
+            <% } %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Inquiry Summary Box -->
+      <aside class="form-card pkg-sticky-box">
+        <div class="eyebrow">Tailored Quotation</div>
+        <h3 style="margin-bottom:0.35rem;"><%= formatPackagePrice(pkg) %></h3>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1.25rem;">
+          <% if (pkg.price_on_request) { %>
+            Price is quoted individually in LKR or USD based on your travel dates, airline availability, and preferred hotel category.
+          <% } else { %>
+            Owner-confirmed reference rate in <%= pkg.currency %>. Final booking confirmed manually after consultation.
+          <% } %>
+        </p>
+
+        <div style="border-top:1px solid var(--border-soft); padding-top:1rem; margin-bottom:1.25rem; font-size:0.9rem;">
+          <% if (pkg.duration) { %><p style="margin-bottom:0.45rem;"><strong>Duration:</strong> <%= pkg.duration %></p><% } %>
+          <% if (pkg.available_dates) { %><p style="margin-bottom:0.45rem;"><strong>Travel Dates:</strong> <%= pkg.available_dates %></p><% } %>
+          <% if (pkg.important_notes) { %><p style="margin-bottom:0;"><strong>Important Notes:</strong> <%= pkg.important_notes %></p><% } %>
+        </div>
+
+        <div style="display:grid; gap:0.75rem;">
+          <a href="/inquire?packageId=<%= pkg.id %>&destination=<%= encodeURIComponent(pkg.destination_name || '') %>" class="btn btn-gold">Enquire About This Package</a>
+          <a href="<%= buildWhatsAppLink(settings.whatsapp_url, waMsg) %>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Inquiry</a>
+          <a href="tel:<%= settings.telephone_primary.replace(/\s+/g, '') %>" class="btn btn-outline">Call <%= settings.telephone_primary %></a>
+        </div>
+
+        <div class="alert alert-notice" style="margin-top:1.25rem; margin-bottom:0; font-size:0.82rem;">
+          <strong>Manual Confirmation Policy:</strong> Inquiries do not create instant charges or automated ticket issuance. Payment is arranged via manual Bank Transfer only after quotation approval.
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<% if (relatedPackages.length > 0) { %>
+<section class="section section-alt">
+  <div class="container">
+    <h2 style="margin-bottom:1.75rem;">Other Curated Packages</h2>
+    <div class="grid grid-3">
+      <% relatedPackages.forEach(function(rp) { %>
+        <article class="card">
+          <div class="card-media">
+            <img src="<%= rp.main_image || '/images/dest-thailand.jpg' %>" alt="<%= rp.title %>" loading="lazy">
+            <span class="card-badge"><%= rp.category %></span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><%= rp.destination_name || 'International' %></div>
+            <h3 class="card-title"><a href="/packages/<%= rp.slug %>" style="color:inherit;"><%= rp.title %></a></h3>
+            <div class="card-footer">
+              <span class="price-tag"><%= formatPackagePrice(rp) %></span>
+              <a href="/packages/<%= rp.slug %>" class="btn btn-outline btn-sm">Details</a>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('../partials/footer') %>

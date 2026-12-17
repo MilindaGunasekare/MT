@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Founder Portrait Placeholder for Milinda Gunasekare">
+  <defs>
+    <linearGradient id="bgF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10233B"/>
+      <stop offset="100%" stop-color="#071426"/>
+    </linearGradient>
+    <linearGradient id="goldF" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5E4A4"/>
+      <stop offset="55%" stop-color="#D6B54A"/>
+      <stop offset="100%" stop-color="#9A7A26"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="720" fill="url(#bgF)"/>
+  <rect x="24" y="24" width="552" height="672" rx="12" fill="none" stroke="url(#goldF)" stroke-width="1.5" stroke-opacity="0.45"/>
+  <circle cx="300" cy="255" r="76" fill="#163050" stroke="url(#goldF)" stroke-width="2"/>
+  <path d="M165,500 C165,405 225,365 300,365 C375,365 435,405 435,500" fill="#163050" stroke="url(#goldF)" stroke-width="2"/>
+  <text x="300" y="575" text-anchor="middle" fill="#D6B54A" font-family="Georgia, serif" font-size="22" letter-spacing="3">MILINDA GUNASEKARE</text>
+  <text x="300" y="610" text-anchor="middle" fill="#F5F2E9" font-family="Arial, sans-serif" font-size="14" opacity="0.75" letter-spacing="1.5">OFFICIAL FOUNDER PORTRAIT PLACEHOLDER</text>
+  <text x="300" y="636" text-anchor="middle" fill="#F5F2E9" font-family="Arial, sans-serif" font-size="12" opacity="0.5">Upload genuine photograph via Admin Settings</text>
+</svg>

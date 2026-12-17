@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= pageTitle %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/milvora.css">
+</head>
+<body style="display:flex; align-items:center; justify-content:center; min-height:100vh; padding:1.5rem;">
+  <div class="form-card" style="max-width:480px; width:100%;">
+    <div class="eyebrow">First-Run Security Setup</div>
+    <h1 style="font-size:1.8rem;">Create Owner Admin Account</h1>
+    <p style="font-size:0.9rem;">No hardcoded passwords exist in this application. Create the primary administrator account below. Once created, this setup route locks permanently.</p>
+
+    <% if (error) { %><div class="alert alert-error"><%= error %></div><% } %>
+
+    <form method="POST" action="/admin/setup" class="form-grid" style="grid-template-columns:1fr;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="e.g. Milinda Gunasekare">
+      </div>
+      <div class="form-group">
+        <label for="email">Administrator Email</label>
+        <input type="email" id="email" name="email" required placeholder="milvoratravelsinternational@gmail.com">
+      </div>
+      <div class="form-group">
+        <label for="password">Strong Password (min 12 chars, upper, lower, number, symbol)</label>
+        <input type="password" id="password" name="password" required minlength="12">
+      </div>
+      <div class="form-group">
+        <label for="confirm_password">Confirm Password</label>
+        <input type="password" id="confirm_password" name="confirm_password" required minlength="12">
+      </div>
+      <button type="submit" class="btn btn-gold">Complete Setup &amp; Sign In</button>
+    </form>
+  </div>
+</body>
+</html>

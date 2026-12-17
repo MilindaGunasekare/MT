@@ -1,0 +1,316 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%
+  const heroContent = content.home_hero || {};
+  const aboutContent = content.home_about || {};
+  const founderRow = content.founder_profile || {};
+  const founderData = safeJsonParse(founderRow.body, {});
+  const destIntro = content.destinations_intro || {};
+  const whyRow = content.why_choose_milvora || {};
+  const whyItems = safeJsonParse(whyRow.body, []);
+%>
+
+<!-- 1 & 2. CINEMATIC HERO SECTION -->
+<section class="hero">
+  <img src="<%= settings.hero_image_url || '/images/hero-luxury.jpg' %>" alt="Luxury coastal travel vista representing Milvora Travels & Tours" class="hero-bg">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="eyebrow"><%= t.hero.eyebrow %></div>
+    <h1><%= heroContent.title || t.hero.headline %></h1>
+    <p class="lead"><%= heroContent.subtitle %></p>
+    <p style="max-width: 640px;"><%= heroContent.body %></p>
+    <div class="hero-actions">
+      <a href="/packages" class="btn btn-gold"><%= t.hero.explorePackages %></a>
+      <a href="<%= buildWhatsAppLink(settings.whatsapp_url, 'Hello Milvora Travels & Tours, I would like to enquire about an upcoming trip.') %>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+        <%= t.hero.whatsappCta %>
+      </a>
+      <a href="/inquire" class="btn btn-outline"><%= t.hero.planJourney %></a>
+    </div>
+    <div class="hero-trust-row">
+      <div class="hero-trust-item"><span class="hero-trust-dot"></span><span>Personalized Travel Planning</span></div>
+      <div class="hero-trust-item"><span class="hero-trust-dot"></span><span>8 Confirmed Outbound Destinations</span></div>
+      <div class="hero-trust-item"><span class="hero-trust-dot"></span><span><%= settings.business_hours %></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. COMPANY INTRODUCTION -->
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="align-items: center; gap: 3rem;">
+      <div>
+        <div class="eyebrow"><%= aboutContent.subtitle || 'About Milvora' %></div>
+        <h2><%= aboutContent.title %></h2>
+        <div class="gold-divider"></div>
+        <p class="lead" style="font-size: 1.03rem;"><%= aboutContent.body %></p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.5rem;">
+          <a href="/about" class="btn btn-gold"><%= t.common.learnMore %></a>
+          <a href="/vision-mission" class="btn btn-outline">Vision &amp; Core Values</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-media">
+          <img src="/images/exp-luxury-stay.jpg" alt="Luxury travel accommodation showcase" loading="lazy">
+          <span class="card-badge">Illustrative Brand Visual</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Travel Built Around You</h3>
+          <p style="margin:0;">From solo travellers and honeymoon couples to families and corporate teams, every itinerary is crafted personally around your preferences, schedule, and budget—backed by transparent quotations in LKR or USD.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. OUR SERVICES (ALL 12 APPROVED SERVICES) -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow">Comprehensive Travel Solutions</div>
+      <h2>Our 12 Official Travel Services</h2>
+      <p>From domestic and international air ticketing to personalized holiday planning, visa guidance, and corporate travel coordination.</p>
+    </div>
+    <div class="grid grid-4">
+      <% services.forEach(function(svc) { %>
+        <article class="service-card">
+          <div class="service-icon">
+            <%- include('../partials/service-icon', { iconName: svc.icon_name }) %>
+          </div>
+          <h3 style="font-size: 1.12rem; margin-bottom: 0.45rem;"><%= svc.title %></h3>
+          <p style="font-size: 0.9rem; margin-bottom: 1.1rem; flex: 1;"><%= svc.short_description %></p>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <a href="/services#<%= svc.slug %>" class="btn btn-outline btn-sm"><%= t.common.learnMore %></a>
+            <a href="/inquire?service=<%= encodeURIComponent(svc.title) %>" class="btn btn-gold btn-sm"><%= t.common.enquireNow %></a>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FEATURED DESTINATIONS (8 CONFIRMED OUTBOUND DESTINATIONS) -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">International Horizons</div>
+      <h2><%= destIntro.title || 'Confirmed Outbound Destinations' %></h2>
+      <p><%= destIntro.body %></p>
+    </div>
+    <div class="grid grid-4">
+      <% destinations.forEach(function(dest) { %>
+        <article class="card">
+          <div class="card-media">
+            <img src="<%= dest.image_url %>" alt="<%= dest.name %> travel destination showcase" loading="lazy">
+            <span class="card-badge"><%= dest.country_label %></span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><%= dest.name %></h3>
+            <p style="font-size: 0.88rem; margin-bottom: 1rem;"><%= dest.tagline %></p>
+            <div class="card-footer">
+              <a href="/destinations/<%= dest.slug %>" class="btn btn-outline btn-sm"><%= t.common.viewPackages %></a>
+              <a href="/inquire?destination=<%= encodeURIComponent(dest.name) %>" class="btn btn-gold btn-sm"><%= t.common.enquireNow %></a>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FEATURED TOUR PACKAGES -->
+<section class="section section-alt">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:2.25rem;">
+      <div>
+        <div class="eyebrow">Curated Holidays</div>
+        <h2 style="margin-bottom:0.35rem;">Featured Tour Packages</h2>
+        <p style="margin:0;">Customizable itineraries tailored to your travel dates and budget. Transparent quotations issued upon inquiry.</p>
+      </div>
+      <a href="/packages" class="btn btn-outline">Browse All Packages</a>
+    </div>
+
+    <% if (featuredPackages.length === 0) { %>
+      <div class="alert alert-notice">Tour packages are currently being updated. Please submit an online inquiry for a custom quotation.</div>
+    <% } else { %>
+      <div class="grid grid-3">
+        <% featuredPackages.forEach(function(pkg) { %>
+          <article class="card">
+            <div class="card-media">
+              <img src="<%= pkg.main_image || '/images/dest-thailand.jpg' %>" alt="<%= pkg.title %>" loading="lazy">
+              <span class="card-badge"><%= pkg.category %></span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><%= pkg.destination_name || 'International' %> &bull; <%= pkg.duration || 'Custom Duration' %></div>
+              <h3 class="card-title"><a href="/packages/<%= pkg.slug %>" style="color:inherit;"><%= pkg.title %></a></h3>
+              <p style="font-size: 0.9rem;"><%= pkg.short_description %></p>
+              <div class="card-footer">
+                <span class="price-tag"><%= formatPackagePrice(pkg) %></span>
+                <div style="display:flex; gap:0.5rem;">
+                  <a href="/packages/<%= pkg.slug %>" class="btn btn-outline btn-sm"><%= t.common.viewDetails %></a>
+                  <a href="/inquire?packageId=<%= pkg.id %>&destination=<%= encodeURIComponent(pkg.destination_name || '') %>" class="btn btn-gold btn-sm"><%= t.common.enquireNow %></a>
+                </div>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- 7. WHY CHOOSE MILVORA -->
+<section class="section">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow">The Milvora Difference</div>
+      <h2><%= whyRow.title || 'Why Choose Milvora Travels & Tours' %></h2>
+      <p><%= whyRow.subtitle %></p>
+    </div>
+    <div class="grid grid-3">
+      <% whyItems.forEach(function(item, idx) { %>
+        <div class="service-card">
+          <div style="font-family:var(--font-display); font-size:1.65rem; color:var(--gold); margin-bottom:0.5rem;">0<%= idx + 1 %></div>
+          <h3 style="font-size:1.15rem;"><%= item.title %></h3>
+          <p style="margin:0; font-size:0.92rem;"><%= item.description %></p>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FOUNDER INTRODUCTION -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="founder-box">
+      <div class="founder-portrait-frame">
+        <img src="<%= settings.founder_photo_url || '/images/founder-placeholder.svg' %>" alt="Founder & Managing Director — Milinda Gunasekare (Placeholder)" loading="lazy">
+      </div>
+      <div>
+        <div class="eyebrow">Leadership &amp; Vision</div>
+        <h2><%= founderRow.title || 'MILINDA GUNASEKARE' %></h2>
+        <div style="color:var(--gold); font-weight:600; margin-bottom:1rem;"><%= founderRow.subtitle || 'Founder & Managing Director' %></div>
+        <p style="font-size:0.95rem;"><%= founderData.background %></p>
+        <blockquote class="founder-quote">
+          "At Milvora Travels &amp; Tours, we believe that travel is for everyone. Our mission is to make meaningful travel experiences accessible to all, regardless of budget or background... Our commitment is simple: to treat every traveller like family and make every journey an experience worth remembering."
+        </blockquote>
+        <a href="/founder" class="btn btn-gold">Read Full Founder Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. TRAVEL GALLERY / VIDEO HIGHLIGHTS -->
+<section class="section">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:2rem;">
+      <div>
+        <div class="eyebrow">Visual Inspiration</div>
+        <h2 style="margin-bottom:0.35rem;">Travel Showcase &amp; Experiences</h2>
+        <p style="margin:0; font-size:0.92rem;">Illustrative travel visuals showcasing the destinations and experiences we curate. Real client trip media will be updated by our team.</p>
+      </div>
+      <div style="display:flex; gap:0.65rem;">
+        <a href="/gallery" class="btn btn-outline btn-sm">Travel Gallery</a>
+        <a href="/videos" class="btn btn-outline btn-sm">Travel Videos</a>
+      </div>
+    </div>
+    <div class="grid grid-3">
+      <% galleryHighlights.forEach(function(item) { %>
+        <div class="card">
+          <div class="card-media">
+            <img src="<%= item.media_url %>" alt="<%= item.title %>" loading="lazy">
+            <span class="card-badge"><%= item.is_illustrative ? 'Illustrative Showcase' : item.category %></span>
+          </div>
+          <div class="card-body" style="padding:1.1rem;">
+            <h3 class="card-title" style="font-size:1.05rem; margin-bottom:0.25rem;"><%= item.title %></h3>
+            <p style="font-size:0.84rem; margin:0;"><%= item.caption %></p>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CUSTOMER REVIEWS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header centered">
+      <div class="eyebrow">Guest Feedback</div>
+      <h2>Customer Reviews &amp; Testimonials</h2>
+    </div>
+    <% if (approvedReviews.length === 0) { %>
+      <div class="form-card" style="text-align:center; max-width:680px; margin:0 auto;">
+        <p class="lead" style="margin-bottom:0.5rem; color:var(--gold-light);"><%= t.reviews.emptyMessage %></p>
+        <p style="margin:0; font-size:0.92rem;">We publish only verified feedback from genuine travellers. Visit our reviews page for updates.</p>
+      </div>
+    <% } else { %>
+      <div class="grid grid-3">
+        <% approvedReviews.forEach(function(rev) { %>
+          <article class="service-card">
+            <div style="color:var(--gold); margin-bottom:0.5rem;"><%= '★'.repeat(rev.rating) %></div>
+            <p style="font-style:italic;">"<%= rev.review_text %>"</p>
+            <div style="margin-top:auto; font-weight:600; color:var(--text-primary);"><%= rev.customer_name %></div>
+            <% if (rev.travel_destination) { %><div style="font-size:0.82rem; color:var(--text-muted);"><%= rev.travel_destination %></div><% } %>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- 11. TRAVEL BLOG HIGHLIGHTS -->
+<section class="section">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:2rem;">
+      <div>
+        <div class="eyebrow">Insights &amp; Preparation</div>
+        <h2 style="margin-bottom:0.3rem;">Travel Blog &amp; Planning Guides</h2>
+      </div>
+      <a href="/blog" class="btn btn-outline btn-sm">All Guides</a>
+    </div>
+    <div class="grid grid-3">
+      <% blogHighlights.forEach(function(post) { %>
+        <article class="card">
+          <div class="card-media">
+            <img src="<%= post.featured_image || '/images/exp-luxury-stay.jpg' %>" alt="<%= post.title %>" loading="lazy">
+            <span class="card-badge"><%= post.category %></span>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><a href="/blog/<%= post.slug %>" style="color:inherit;"><%= post.title %></a></h3>
+            <p style="font-size:0.9rem;"><%= post.excerpt %></p>
+            <div class="card-footer">
+              <a href="/blog/<%= post.slug %>" class="btn btn-outline btn-sm"><%= t.common.readMore %></a>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- 12 & 13. ONLINE INQUIRY CTA & CONTACT SNAPSHOT -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="form-card cta-contact-grid">
+      <div>
+        <div class="eyebrow">Begin Your Journey</div>
+        <h2>Ready to Plan Your Next International Trip?</h2>
+        <p>Submit an online inquiry or message us directly on WhatsApp. Our specialists will prepare a tailored travel quotation in LKR or USD with zero upfront obligation.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.25rem;">
+          <a href="/inquire" class="btn btn-gold">Open Online Inquiry Form</a>
+          <a href="<%= buildWhatsAppLink(settings.whatsapp_url, 'Hello Milvora Travels & Tours, I would like a tailored travel quotation.') %>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <div style="background:var(--bg-main); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:1.5rem;">
+        <h3 style="font-size:1.15rem; color:var(--gold); margin-bottom:0.85rem;">Direct Agency Contact</h3>
+        <p style="font-size:0.9rem; margin-bottom:0.5rem;"><strong>Phone:</strong> <a href="tel:<%= settings.telephone_primary.replace(/\s+/g, '') %>"><%= settings.telephone_primary %></a> / <a href="tel:<%= settings.telephone_secondary.replace(/\s+/g, '') %>"><%= settings.telephone_secondary %></a></p>
+        <p style="font-size:0.9rem; margin-bottom:0.5rem;"><strong>WhatsApp:</strong> <a href="<%= settings.whatsapp_url %>" target="_blank" rel="noopener noreferrer"><%= settings.whatsapp_number %></a></p>
+        <p style="font-size:0.9rem; margin-bottom:0.5rem;"><strong>Email:</strong> <a href="mailto:<%= settings.email_primary %>"><%= settings.email_primary %></a></p>
+        <p style="font-size:0.9rem; margin-bottom:0.5rem;"><strong>Office:</strong> <%= settings.office_address %></p>
+        <p style="font-size:0.9rem; margin:0; color:var(--gold-light);"><strong>Hours:</strong> <%= settings.business_hours %></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,56 @@
+<%- include('partials/layout-top') %>
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.75rem;">
+  <p style="margin:0;">Manage tour packages, categories, visibility, and LKR / USD or Price on Request pricing.</p>
+  <a href="/admin/packages/new" class="btn btn-gold btn-sm">+ Create New Package</a>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Package</th>
+        <th>Destination</th>
+        <th>Category</th>
+        <th>Pricing</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% packages.forEach(function(pkg) { %>
+        <tr>
+          <td>
+            <strong><%= pkg.title %></strong><br>
+            <small style="color:var(--text-muted);">/packages/<%= pkg.slug %></small>
+          </td>
+          <td><%= pkg.destination_name || '—' %></td>
+          <td><span class="badge"><%= pkg.category %></span></td>
+          <td><strong style="color:var(--gold-light);"><%= formatPackagePrice(pkg) %></strong></td>
+          <td>
+            <% if (pkg.is_published) { %>
+              <span class="badge badge-green">Published</span>
+            <% } else { %>
+              <span class="badge badge-muted">Unpublished</span>
+            <% } %>
+          </td>
+          <td>
+            <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+              <a href="/admin/packages/<%= pkg.id %>/edit" class="btn btn-outline btn-sm">Edit</a>
+              <form method="POST" action="/admin/packages/<%= pkg.id %>/toggle" style="display:inline;">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="btn btn-outline btn-sm"><%= pkg.is_published ? 'Unpublish' : 'Publish' %></button>
+              </form>
+              <form method="POST" action="/admin/packages/<%= pkg.id %>/delete" style="display:inline;" onsubmit="return confirm('Delete this package permanently?');">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="btn btn-outline btn-sm" style="color:#FECACA; border-color:rgba(248,113,113,0.4);">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/layout-bottom') %>

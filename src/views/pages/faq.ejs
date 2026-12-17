@@ -1,0 +1,52 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<script type="application/ld+json">
+<%- JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(f => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+  }))
+}) %>
+</script>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>FAQ</span></div>
+    <div class="eyebrow">Helpful Answers</div>
+    <h1>Frequently Asked Questions</h1>
+    <p class="lead" style="max-width:740px;">Clear answers about how our personalized inquiry process, pricing in LKR and USD, manual bank transfer arrangements, and destinations work.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:880px;">
+    <% faqs.forEach(function(faq, idx) { %>
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" data-accordion-trigger="faq-<%= idx %>" aria-expanded="<%= idx === 0 ? 'true' : 'false' %>">
+          <span><%= faq.question %></span>
+          <span style="color:var(--gold); font-size:1.25rem;">+</span>
+        </button>
+        <div id="faq-<%= idx %>" class="accordion-panel" <%= idx === 0 ? '' : 'hidden' %>>
+          <p style="margin:0.75rem 0 0;"><%= faq.answer %></p>
+        </div>
+      </div>
+    <% }); %>
+
+    <div class="form-card" style="margin-top:2.5rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+      <div>
+        <h3 style="margin-bottom:0.25rem;">Still Have Questions?</h3>
+        <p style="margin:0;">Reach our 24/7 online support team via WhatsApp or submit a travel inquiry.</p>
+      </div>
+      <div style="display:flex; gap:0.75rem;">
+        <a href="/inquire" class="btn btn-gold">Online Inquiry</a>
+        <a href="<%= settings.whatsapp_url %>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

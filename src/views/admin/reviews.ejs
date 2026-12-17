@@ -1,0 +1,79 @@
+<%- include('partials/layout-top') %>
+
+<div class="alert alert-notice">
+  <strong>Authenticity Rule:</strong> Add and approve only genuine testimonials received from verified travellers. When zero approved reviews exist, the public site displays <em>"Customer testimonials will be updated soon."</em>
+</div>
+
+<div class="form-card" style="margin-bottom:2rem;">
+  <h2 style="font-size:1.35rem;">Add Genuine Customer Review</h2>
+  <form method="POST" action="/admin/reviews/save?_csrf=<%= encodeURIComponent(csrfToken) %>" enctype="multipart/form-data" class="form-grid">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="form-group"><label>Customer Name <span class="req-star">*</span></label><input type="text" name="customer_name" required></div>
+    <div class="form-group"><label>Destination</label><input type="text" name="travel_destination" placeholder="e.g. Maldives / Dubai"></div>
+    <div class="form-group">
+      <label>Rating</label>
+      <select name="rating">
+        <option value="5">5 Stars</option>
+        <option value="4">4 Stars</option>
+        <option value="3">3 Stars</option>
+        <option value="2">2 Stars</option>
+        <option value="1">1 Star</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Review Date (optional)</label><input type="date" name="review_date"></div>
+    <div class="form-group">
+      <label>Visibility Status</label>
+      <select name="status">
+        <option value="approved">Approved (Published)</option>
+        <option value="pending">Pending Review</option>
+        <option value="hidden">Hidden</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Optional Customer Photo</label><input type="file" name="photo_file" accept="image/jpeg,image/png,image/webp"></div>
+    <div class="form-group full"><label>Review Text <span class="req-star">*</span></label><textarea name="review_text" rows="3" required></textarea></div>
+    <div class="form-group full"><button type="submit" class="btn btn-gold">Save Customer Review</button></div>
+  </form>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Customer</th>
+        <th>Rating</th>
+        <th>Review</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (reviews.length === 0) { %>
+        <tr><td colspan="5" style="color:var(--text-muted);">No customer reviews added yet. Public page displays "Customer testimonials will be updated soon."</td></tr>
+      <% } else { %>
+        <% reviews.forEach(function(r) { %>
+          <tr>
+            <td><strong><%= r.customer_name %></strong><br><small style="color:var(--text-muted);"><%= r.travel_destination %></small></td>
+            <td style="color:var(--gold);"><%= '★'.repeat(r.rating) %></td>
+            <td><%= r.review_text %></td>
+            <td><span class="badge <%= r.status === 'approved' ? 'badge-green' : 'badge-muted' %>"><%= r.status %></span></td>
+            <td>
+              <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                <form method="POST" action="/admin/reviews/<%= r.id %>/status">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="status" value="<%= r.status === 'approved' ? 'hidden' : 'approved' %>">
+                  <button type="submit" class="btn btn-outline btn-sm"><%= r.status === 'approved' ? 'Hide' : 'Approve' %></button>
+                </form>
+                <form method="POST" action="/admin/reviews/<%= r.id %>/delete" onsubmit="return confirm('Delete this review?');">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button type="submit" class="btn btn-outline btn-sm" style="color:#FECACA;">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }); %>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/layout-bottom') %>

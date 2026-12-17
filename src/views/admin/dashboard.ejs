@@ -1,0 +1,105 @@
+<%- include('partials/layout-top') %>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-value"><%= stats.totalInquiries %></div>
+    <div class="kpi-label">Total Inquiries</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value"><%= stats.newInquiries %></div>
+    <div class="kpi-label">New Inquiries</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value"><%= stats.confirmedInquiries %></div>
+    <div class="kpi-label">Confirmed Inquiries</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value"><%= stats.publishedPackages %> / <%= stats.totalPackages %></div>
+    <div class="kpi-label">Published Packages</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value"><%= stats.activeDestinations %></div>
+    <div class="kpi-label">Active Destinations</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value"><%= stats.approvedReviews %></div>
+    <div class="kpi-label">Approved Reviews</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-value"><%= stats.publishedPosts %></div>
+    <div class="kpi-label">Published Blog Guides</div>
+  </div>
+  <div class="kpi-card" style="display:flex; flex-direction:column; justify-content:center; gap:0.5rem;">
+    <a href="/admin/packages/new" class="btn btn-gold btn-sm">+ Add Package</a>
+    <a href="/admin/inquiries" class="btn btn-outline btn-sm">Review Inquiries</a>
+  </div>
+</div>
+
+<div class="grid grid-2" style="gap:1.5rem; align-items:start;">
+  <div>
+    <h2 style="font-size:1.25rem; margin-bottom:0.85rem;">Recent Customer Inquiries</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Customer</th>
+            <th>Destination</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (recentInquiries.length === 0) { %>
+            <tr><td colspan="5" style="color:var(--text-muted);">No inquiries received yet.</td></tr>
+          <% } else { %>
+            <% recentInquiries.forEach(function(inq) { %>
+              <tr>
+                <td><strong><%= inq.reference_code %></strong></td>
+                <td>
+                  <div><%= inq.full_name %></div>
+                  <small style="color:var(--text-muted);"><%= inq.phone_whatsapp %></small>
+                </td>
+                <td><%= inq.destination || inq.service_interest || 'General' %></td>
+                <td><span class="badge"><%= inq.status %></span></td>
+                <td><a href="/admin/inquiries/<%= inq.id %>" class="btn btn-outline btn-sm">Manage</a></td>
+              </tr>
+            <% }); %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <h2 style="font-size:1.25rem; margin-bottom:0.85rem;">Recent Website &amp; Admin Activity</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>Details</th>
+            <th>By</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (recentActivity.length === 0) { %>
+            <tr><td colspan="4" style="color:var(--text-muted);">No logged activity yet.</td></tr>
+          <% } else { %>
+            <% recentActivity.forEach(function(act) { %>
+              <tr>
+                <td><span class="badge"><%= act.action %></span></td>
+                <td><%= act.details %></td>
+                <td><%= act.admin_name %></td>
+                <td style="font-size:0.8rem; color:var(--text-muted);"><%= act.created_at %></td>
+              </tr>
+            <% }); %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/layout-bottom') %>

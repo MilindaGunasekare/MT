@@ -1,0 +1,57 @@
+<%- include('partials/layout-top') %>
+
+<p style="margin-bottom:1.5rem;">Update Homepage copy, About Us, Founder Message, Vision &amp; Mission, Careers, and all Draft Policy documents without modifying source code.</p>
+
+<div style="display:grid; gap:1.5rem; margin-bottom:2.5rem;">
+  <% Object.values(content).forEach(function(sec) { %>
+    <form method="POST" action="/admin/content/save" class="form-card" style="padding:1.4rem;">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="section_key" value="<%= sec.section_key %>">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+        <h3 style="margin:0; color:var(--gold-light);"><%= sec.section_key %></h3>
+        <small style="color:var(--text-muted);">Updated: <%= sec.updated_at %></small>
+      </div>
+      <div class="form-grid">
+        <div class="form-group"><label>Title</label><input type="text" name="title" value="<%= sec.title %>"></div>
+        <div class="form-group"><label>Subtitle</label><input type="text" name="subtitle" value="<%= sec.subtitle %>"></div>
+        <div class="form-group full"><label>Content Body (JSON for structured sections / Plain text for prose &amp; policies)</label><textarea name="body" rows="5"><%= sec.body %></textarea></div>
+        <div class="form-group"><label>CTA Text</label><input type="text" name="cta_text" value="<%= sec.cta_text %>"></div>
+        <div class="form-group"><label>CTA Link</label><input type="text" name="cta_link" value="<%= sec.cta_link %>"></div>
+        <div class="form-group full"><button type="submit" class="btn btn-gold btn-sm">Save <%= sec.section_key %></button></div>
+      </div>
+    </form>
+  <% }); %>
+</div>
+
+<div class="form-card">
+  <h2>FAQ Management</h2>
+  <form method="POST" action="/admin/content/faq/save" class="form-grid" style="margin-bottom:1.5rem;">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="form-group"><label>Question</label><input type="text" name="question" required></div>
+    <div class="form-group"><label>Category</label><input type="text" name="category" value="General"></div>
+    <div class="form-group full"><label>Answer</label><textarea name="answer" rows="3" required></textarea></div>
+    <div class="form-group full"><button type="submit" class="btn btn-gold btn-sm">Add FAQ Item</button></div>
+  </form>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Question</th><th>Category</th><th>Action</th></tr></thead>
+      <tbody>
+        <% faqs.forEach(function(f) { %>
+          <tr>
+            <td><strong><%= f.question %></strong><br><small style="color:var(--text-muted);"><%= f.answer %></small></td>
+            <td><%= f.category %></td>
+            <td>
+              <form method="POST" action="/admin/content/faq/<%= f.id %>/delete" onsubmit="return confirm('Delete FAQ item?');">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button type="submit" class="btn btn-outline btn-sm" style="color:#FECACA;">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('partials/layout-bottom') %>

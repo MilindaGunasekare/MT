@@ -1,0 +1,32 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span><%= doc.title %></span></div>
+    <div class="eyebrow"><%= isPolicy ? 'Policy Document' : 'Opportunities' %></div>
+    <h1><%= doc.title %></h1>
+    <% if (doc.subtitle) { %><p class="lead"><%= doc.subtitle %></p><% } %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:900px;">
+    <% if (isPolicy) { %>
+      <div class="alert alert-notice">
+        <strong>Owner Review Notice:</strong> This policy document is a structured draft prepared for Milvora Travels &amp; Tours and is editable from the Admin Dashboard under <em>Website Content Management</em>. All company-specific terms should be reviewed and approved by the owner before commercial launch.
+      </div>
+    <% } %>
+
+    <article class="form-card" style="white-space:pre-line; line-height:1.85; color:var(--text-secondary);">
+      <%= doc.body %>
+      <% if (doc.cta_text && doc.cta_link) { %>
+        <div style="margin-top:2rem; padding-top:1.25rem; border-top:1px solid var(--border-soft);">
+          <a href="<%= doc.cta_link %>" class="btn btn-gold"><%= doc.cta_text %></a>
+        </div>
+      <% } %>
+    </article>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

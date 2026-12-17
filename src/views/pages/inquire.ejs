@@ -1,0 +1,143 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Online Inquiry</span></div>
+    <div class="eyebrow">Personalized Travel Planning</div>
+    <h1><%= t.inquiry.title %></h1>
+    <p class="lead" style="max-width:780px;"><%= t.inquiry.subtitle %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:960px;">
+    <% if (successInquiry) { %>
+      <div class="form-card" style="border-color: rgba(74, 222, 128, 0.5);">
+        <div class="eyebrow" style="color:#86EFAC;">Inquiry Saved Successfully</div>
+        <h2><%= t.inquiry.successTitle %></h2>
+        <p class="lead">Reference Code: <strong style="color:var(--gold-light);"><%= successInquiry.reference_code %></strong></p>
+        <p><%= t.inquiry.manualNotice %></p>
+        <div class="alert alert-notice">
+          <strong>Payment Policy Reminder:</strong> <%= settings.payment_instructions %>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.5rem;">
+          <a href="<%= buildWhatsAppLink(settings.whatsapp_url, 'Hello Milvora Travels & Tours, I just submitted Online Inquiry ' + successInquiry.reference_code + (successInquiry.destination ? ' for ' + successInquiry.destination : '') + '.') %>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            Follow Up on WhatsApp Now
+          </a>
+          <a href="/packages" class="btn btn-outline">Browse More Packages</a>
+          <a href="/" class="btn btn-outline">Return Home</a>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="form-card">
+        <% if (formError) { %>
+          <div class="alert alert-error"><%= formError %></div>
+        <% } %>
+
+        <div class="alert alert-notice">
+          <strong>No Instant Booking or Online Card Charges:</strong> Submitting this inquiry requests a personalized quotation. A Milvora specialist will contact you via WhatsApp, phone, or email, issue a formal quotation in LKR or USD, and confirm your booking manually only after mutual agreement.
+        </div>
+
+        <form method="POST" action="/inquire" class="form-grid">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div style="display:none;" aria-hidden="true">
+            <label for="website_url">Leave blank</label>
+            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="full_name">Full Name <span class="req-star">*</span></label>
+            <input type="text" id="full_name" name="full_name" required value="<%= formValues.full_name || '' %>" placeholder="Your full name">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span class="req-star">*</span></label>
+            <input type="email" id="email" name="email" required value="<%= formValues.email || '' %>" placeholder="you@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="phone_whatsapp">Contact Number / WhatsApp Number <span class="req-star">*</span></label>
+            <input type="tel" id="phone_whatsapp" name="phone_whatsapp" required value="<%= formValues.phone_whatsapp || '' %>" placeholder="+94 7X XXX XXXX">
+          </div>
+
+          <div class="form-group">
+            <label for="destination">Destination</label>
+            <select id="destination" name="destination">
+              <option value="">Select or Leave Flexible</option>
+              <% destinations.forEach(function(d) { %>
+                <option value="<%= d.name %>" <%= (formValues.destination || preselectDest) === d.name ? 'selected' : '' %>><%= d.name %></option>
+              <% }); %>
+              <option value="Other / Multiple Services" <%= (formValues.destination || preselectDest) === 'Other / Multiple Services' ? 'selected' : '' %>>Other / Flight &amp; Visa Assistance</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="package_id">Selected Package (Optional)</label>
+            <select id="package_id" name="package_id">
+              <option value="">Custom / No Specific Package</option>
+              <% allPackages.forEach(function(p) { %>
+                <option value="<%= p.id %>" <%= Number(formValues.package_id || preselectPkgId) === p.id ? 'selected' : '' %>><%= p.title %></option>
+              <% }); %>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="service_interest">Primary Service Needed</label>
+            <select id="service_interest" name="service_interest">
+              <option value="">Tour Package / Full Holiday Planning</option>
+              <% services.forEach(function(s) { %>
+                <option value="<%= s.title %>" <%= (formValues.service_interest || preselectService) === s.title ? 'selected' : '' %>><%= s.title %></option>
+              <% }); %>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="preferred_travel_date">Preferred Travel Date</label>
+            <input type="date" id="preferred_travel_date" name="preferred_travel_date" value="<%= formValues.preferred_travel_date || '' %>">
+          </div>
+
+          <div class="form-group">
+            <label for="adults">Number of Adults</label>
+            <input type="number" id="adults" name="adults" min="1" max="200" value="<%= formValues.adults || 2 %>">
+          </div>
+
+          <div class="form-group">
+            <label for="children">Number of Children</label>
+            <input type="number" id="children" name="children" min="0" max="200" value="<%= formValues.children || 0 %>">
+          </div>
+
+          <div class="form-group">
+            <label for="total_travellers">Total Number of Travellers</label>
+            <input type="number" id="total_travellers" name="total_travellers" min="1" max="400" value="<%= formValues.total_travellers || 2 %>">
+          </div>
+
+          <div class="form-group">
+            <label for="estimated_budget">Estimated Budget</label>
+            <input type="text" id="estimated_budget" name="estimated_budget" value="<%= formValues.estimated_budget || '' %>" placeholder="e.g., 250,000 or 1,200 (optional)">
+          </div>
+
+          <div class="form-group">
+            <label for="currency">Preferred Currency</label>
+            <select id="currency" name="currency">
+              <option value="USD" <%= (formValues.currency || 'USD') === 'USD' ? 'selected' : '' %>>USD — United States Dollars</option>
+              <option value="LKR" <%= formValues.currency === 'LKR' ? 'selected' : '' %>>LKR — Sri Lankan Rupees</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="additional_requirements">Additional Requirements (Hotel standard, departure airport, dietary or visa needs)</label>
+            <textarea id="additional_requirements" name="additional_requirements" rows="5" placeholder="Share any preferences, room configuration, or questions..."><%= formValues.additional_requirements || '' %></textarea>
+          </div>
+
+          <div class="form-group full" style="display:flex; flex-direction:row; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem;">
+            <span style="font-size:0.84rem; color:var(--text-muted);">Protected &amp; confidential inquiry handling. View our <a href="/privacy-policy">Privacy Policy</a>.</span>
+            <button type="submit" class="btn btn-gold"><%= t.inquiry.submit %></button>
+          </div>
+        </form>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

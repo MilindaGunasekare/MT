@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Illustrative luxury yacht sunset artwork">
+  <defs>
+    <linearGradient id="skyY" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#051020"/><stop offset="60%" stop-color="#112847"/><stop offset="100%" stop-color="#4B3E26"/>
+    </linearGradient>
+    <radialGradient id="sunY" cx="72%" cy="55%" r="35%">
+      <stop offset="0%" stop-color="#F7E5A2" stop-opacity="0.7"/><stop offset="50%" stop-color="#D6B54A" stop-opacity="0.2"/><stop offset="100%" stop-color="#071426" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#skyY)"/>
+  <rect width="1200" height="750" fill="url(#sunY)"/>
+  <circle cx="860" cy="400" r="68" fill="#F2D77E" opacity="0.32"/>
+  <path d="M0,455 Q240,425 460,460 L0,475 Z" fill="#09182D"/>
+  <rect x="0" y="465" width="1200" height="285" fill="#061224"/>
+  <!-- Luxury Yacht -->
+  <g transform="translate(270, 395)">
+    <path d="M40,85 L430,85 L495,50 L120,50 Z" fill="#F5F2E9"/>
+    <path d="M125,50 L380,50 L330,15 L170,15 Z" fill="#10233B" stroke="#D6B54A" stroke-width="2"/>
+    <line x1="250" y1="15" x2="250" y2="-45" stroke="#D6B54A" stroke-width="2.5"/>
+    <line x1="55" y1="88" x2="425" y2="88" stroke="#D6B54A" stroke-width="3"/>
+  </g>
+  <g stroke="#D6B54A" stroke-opacity="0.35" stroke-width="2">
+    <line x1="780" y1="510" x2="940" y2="510"/><line x1="740" y1="545" x2="970" y2="545"/><line x1="800" y1="585" x2="915" y2="585"/>
+  </g>
+</svg>

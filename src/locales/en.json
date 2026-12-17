@@ -1,0 +1,67 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "brand": {
+    "name": "Milvora Travels & Tours",
+    "tagline": "Travel Beyond Boundaries",
+    "logoPlaceholderLabel": "Official Logo Placeholder"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "founder": "Our Founder",
+    "team": "Our Team",
+    "vision": "Vision & Mission",
+    "services": "Services",
+    "packages": "Packages",
+    "destinations": "Destinations",
+    "gallery": "Gallery",
+    "videos": "Travel Videos",
+    "reviews": "Reviews",
+    "blog": "Blog & Guides",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "enquire": "Enquire Now"
+  },
+  "hero": {
+    "eyebrow": "Bespoke International Travel Agency",
+    "headline": "Curated Journeys. Trusted Care. Travel Beyond Boundaries.",
+    "explorePackages": "Explore Packages",
+    "whatsappCta": "WhatsApp Inquiry",
+    "planJourney": "Submit Online Inquiry"
+  },
+  "common": {
+    "learnMore": "Learn More",
+    "enquireNow": "Enquire Now",
+    "viewPackages": "View Packages",
+    "viewDetails": "View Details",
+    "priceOnRequest": "Price on Request",
+    "whatsappInquiry": "WhatsApp Inquiry",
+    "backToAll": "Back to All",
+    "support247": "24/7 Online Customer Support",
+    "allCategories": "All Categories",
+    "allDestinations": "All Destinations",
+    "filter": "Filter",
+    "reset": "Reset",
+    "readMore": "Read Article"
+  },
+  "inquiry": {
+    "title": "Online Travel Inquiry",
+    "subtitle": "Share your travel aspirations with our specialists. Our team will contact you personally with a tailored quotation — no automated charges or instant binding commitments.",
+    "submit": "Submit Travel Inquiry",
+    "successTitle": "Thank You — Your Inquiry Has Been Received",
+    "manualNotice": "This is a non-binding inquiry. Our travel advisors will review your request, contact you via WhatsApp, telephone, or email, prepare a personalized quotation, and confirm your booking only after mutual agreement."
+  },
+  "reviews": {
+    "emptyTitle": "Verified Customer Experiences",
+    "emptyMessage": "Customer testimonials will be updated soon."
+  },
+  "footer": {
+    "quickLinks": "Company",
+    "services": "Our Services",
+    "destinations": "Destinations",
+    "policies": "Policies & Legal",
+    "contactUs": "Contact Information",
+    "copyright": "Milvora Travels & Tours. All rights reserved."
+  }
+}

@@ -1,0 +1,51 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Travel Blog &amp; Guides</span></div>
+    <div class="eyebrow">Knowledge &amp; Inspiration</div>
+    <h1>Travel Blog &amp; Guides</h1>
+    <p class="lead" style="max-width:740px;">Practical preparation tips, destination comparisons, and travel guidance curated by Milvora Travels &amp; Tours.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar">
+      <a href="/blog" class="filter-pill <%= !selectedCategory ? 'active' : '' %>">All Articles</a>
+      <% BLOG_CATEGORIES.forEach(function(cat) { %>
+        <a href="/blog?category=<%= encodeURIComponent(cat) %>" class="filter-pill <%= selectedCategory === cat ? 'active' : '' %>"><%= cat %></a>
+      <% }); %>
+    </div>
+
+    <% if (posts.length === 0) { %>
+      <div class="form-card" style="text-align:center;">
+        <h3>No Published Articles in This Category Yet</h3>
+        <p>Check back soon or explore our other travel guides.</p>
+        <a href="/blog" class="btn btn-outline">View All Guides</a>
+      </div>
+    <% } else { %>
+      <div class="grid grid-3">
+        <% posts.forEach(function(post) { %>
+          <article class="card">
+            <div class="card-media">
+              <img src="<%= post.featured_image || '/images/exp-luxury-stay.jpg' %>" alt="<%= post.title %>" loading="lazy">
+              <span class="card-badge"><%= post.category %></span>
+            </div>
+            <div class="card-body">
+              <div class="card-meta"><%= String(post.published_at || '').slice(0, 10) %></div>
+              <h2 class="card-title"><a href="/blog/<%= post.slug %>" style="color:inherit;"><%= post.title %></a></h2>
+              <p style="font-size:0.9rem;"><%= post.excerpt %></p>
+              <div class="card-footer">
+                <a href="/blog/<%= post.slug %>" class="btn btn-outline btn-sm"><%= t.common.readMore %></a>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,56 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> <span>/</span> <span>Customer Reviews</span></div>
+    <div class="eyebrow">Authentic Traveller Voices</div>
+    <h1>Customer Reviews &amp; Testimonials</h1>
+    <p class="lead" style="max-width:740px;">We publish only genuine testimonials supplied and approved by our travellers—never fabricated reviews or artificial ratings.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <% if (reviews.length === 0) { %>
+      <div class="form-card" style="max-width:700px; margin:0 auto; text-align:center;">
+        <div class="eyebrow" style="justify-content:center;"><%= t.reviews.emptyTitle %></div>
+        <h2><%= t.reviews.emptyMessage %></h2>
+        <p>As our valued guests complete their journeys and share verified feedback, their genuine reviews will appear here. Planning your first trip with us?</p>
+        <div style="display:flex; justify-content:center; gap:0.85rem; flex-wrap:wrap; margin-top:1.25rem;">
+          <a href="/inquire" class="btn btn-gold">Submit an Inquiry</a>
+          <a href="<%= buildWhatsAppLink(settings.whatsapp_url, 'Hello Milvora Travels & Tours, I would like to plan a trip.') %>" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Us</a>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="grid grid-3">
+        <% reviews.forEach(function(rev) { %>
+          <article class="service-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.85rem;">
+              <div style="color:var(--gold); font-size:1.05rem;" aria-label="<%= rev.rating %> out of 5 stars">
+                <%= '★'.repeat(rev.rating) %><span style="opacity:0.3;"><%= '★'.repeat(5 - rev.rating) %></span>
+              </div>
+              <% if (rev.review_date) { %>
+                <span style="font-size:0.8rem; color:var(--text-muted);"><%= rev.review_date %></span>
+              <% } %>
+            </div>
+            <p style="font-style:italic; flex:1;">"<%= rev.review_text %>"</p>
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--border-soft);">
+              <% if (rev.customer_photo) { %>
+                <img src="<%= rev.customer_photo %>" alt="<%= rev.customer_name %>" style="width:42px; height:42px; border-radius:50%; object-fit:cover; border:1px solid var(--gold);">
+              <% } %>
+              <div>
+                <div style="font-weight:700; color:var(--text-primary);"><%= rev.customer_name %></div>
+                <% if (rev.travel_destination) { %>
+                  <div style="font-size:0.82rem; color:var(--gold-light);"><%= rev.travel_destination %></div>
+                <% } %>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

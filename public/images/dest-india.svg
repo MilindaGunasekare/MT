@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Illustrative royal palace artwork representing India">
+  <defs>
+    <linearGradient id="skyIn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050F1E"/>
+      <stop offset="50%" stop-color="#0E223D"/>
+      <stop offset="82%" stop-color="#28364A"/>
+      <stop offset="100%" stop-color="#5B4425"/>
+    </linearGradient>
+    <radialGradient id="sunIn" cx="50%" cy="65%" r="42%">
+      <stop offset="0%" stop-color="#F2D77E" stop-opacity="0.5"/>
+      <stop offset="55%" stop-color="#D6B54A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#071426" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="palaceGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5E4A4"/>
+      <stop offset="50%" stop-color="#D6B54A"/>
+      <stop offset="100%" stop-color="#8B6A1F"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#skyIn)"/>
+  <rect width="1200" height="750" fill="url(#sunIn)"/>
+  <!-- Distant Aravalli Hills -->
+  <path d="M0,520 Q180,430 380,490 T760,470 T1200,505 L1200,570 L0,570 Z" fill="#0B1B31" opacity="0.8"/>
+  <!-- Royal Heritage Palace Silhouette -->
+  <g transform="translate(240, 270)">
+    <!-- Base Terrace -->
+    <rect x="0" y="255" width="720" height="45" fill="#112542" stroke="#D6B54A" stroke-width="1.5"/>
+    <!-- Main Wing -->
+    <rect x="65" y="135" width="590" height="120" fill="#0D1E37" stroke="#D6B54A" stroke-width="1.5"/>
+    <!-- Central Dome -->
+    <path d="M295,135 C295,45 425,45 425,135 Z" fill="#142C4E" stroke="url(#palaceGold)" stroke-width="2.2"/>
+    <line x1="360" y1="35" x2="360" y2="62" stroke="#F5E4A4" stroke-width="2.5"/>
+    <!-- Side Chhatri Domes -->
+    <path d="M130,135 C130,85 200,85 200,135 Z" fill="#142C4E" stroke="url(#palaceGold)" stroke-width="1.8"/>
+    <path d="M520,135 C520,85 590,85 590,135 Z" fill="#142C4E" stroke="url(#palaceGold)" stroke-width="1.8"/>
+    <!-- Minarets / Towers -->
+    <rect x="42" y="105" width="26" height="150" fill="#10233B" stroke="#D6B54A" stroke-width="1.4"/>
+    <path d="M40,105 C40,82 70,82 70,105 Z" fill="url(#palaceGold)"/>
+    <rect x="652" y="105" width="26" height="150" fill="#10233B" stroke="#D6B54A" stroke-width="1.4"/>
+    <path d="M650,105 C650,82 680,82 680,105 Z" fill="url(#palaceGold)"/>
+    <!-- Glowing Arches -->
+    <g fill="#D6B54A" opacity="0.72">
+      <path d="M120,255 L120,205 Q145,180 170,205 L170,255 Z"/>
+      <path d="M210,255 L210,205 Q235,180 260,205 L260,255 Z"/>
+      <path d="M325,255 L325,190 Q360,158 395,190 L395,255 Z"/>
+      <path d="M460,255 L460,205 Q485,180 510,205 L510,255 Z"/>
+      <path d="M550,255 L550,205 Q575,180 600,205 L600,255 Z"/>
+    </g>
+  </g>
+  <!-- Lake Pichola Reflection -->
+  <rect x="0" y="570" width="1200" height="180" fill="#061121"/>
+  <line x1="0" y1="570" x2="1200" y2="570" stroke="#D6B54A" stroke-opacity="0.4" stroke-width="1.5"/>
+  <g opacity="0.3" stroke="#D6B54A" stroke-width="2">
+    <line x1="350" y1="595" x2="850" y2="595"/>
+    <line x1="410" y1="620" x2="790" y2="620"/>
+    <line x1="460" y1="648" x2="740" y2="648"/>
+    <line x1="520" y1="676" x2="680" y2="676"/>
+  </g>
+</svg>
